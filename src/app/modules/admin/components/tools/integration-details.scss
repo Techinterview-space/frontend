@@ -1,0 +1,16 @@
+:host {
+  display: block;
+}
+
+// ─── Integration data ────────────────────────────────────────────────────────
+
+.integration-text {
+  color: var(--warm-text-primary);
+  font-family: var(--warm-font-mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.integration-id {
+  overflow-wrap: anywhere;
+}

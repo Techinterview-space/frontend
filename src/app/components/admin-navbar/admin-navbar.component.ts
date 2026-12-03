@@ -173,6 +173,11 @@ export class AdminNavbarComponent {
             isExternal: false,
           },
           {
+            title: "Проверка ИИ",
+            url: "/admin/ai-test",
+            isExternal: false,
+          },
+          {
             title: "OpenAI API usage",
             url: "https://platform.openai.com/usage",
             isExternal: true,
@@ -195,6 +200,11 @@ export class AdminNavbarComponent {
           {
             title: "Отправка email",
             url: "/admin/tools/send-email",
+            isExternal: false,
+          },
+          {
+            title: "Внешние запросы",
+            url: "/admin/tools/external-requests",
             isExternal: false,
           },
           {

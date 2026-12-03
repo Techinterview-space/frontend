@@ -1,0 +1,17 @@
+:host {
+  display: block;
+}
+
+// ─── Request table ───────────────────────────────────────────────────────────
+
+.journal-url {
+  max-width: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journal-model {
+  max-width: 20ch;
+  overflow-wrap: anywhere;
+}

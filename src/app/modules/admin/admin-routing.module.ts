@@ -26,6 +26,9 @@ import { JobPostingMessageSubscriptionsComponent } from "./components/telegram/j
 import { TelegramBotConfigurationsComponent } from "./components/telegram/telegram-bot-configurations/telegram-bot-configurations.component";
 import { HistoricalDataTemplatesComponent } from "./components/salaries/historical-data-templates/historical-data-templates.component";
 import { SendEmailPageComponent } from "./components/tools/send-email-page/send-email-page.component";
+import { AiTestComponent } from "./components/tools/ai-test/ai-test.component";
+import { ExternalRequestsComponent } from "./components/tools/external-requests/external-requests.component";
+import { ExternalRequestDetailComponent } from "./components/tools/external-requests/external-request-detail.component";
 import { M2mClientsListComponent } from "./components/m2m-clients/m2m-clients-list.component";
 import { M2mClientCreateComponent } from "./components/m2m-clients/m2m-client-create.component";
 import { M2mClientDetailComponent } from "./components/m2m-clients/m2m-client-detail.component";
@@ -74,6 +77,11 @@ const routes: Routes = [
   { path: "tools/currencies", component: CurrenciesPageComponent },
   { path: "tools/generate-qr", component: GenerateQrPageComponent },
   { path: "tools/send-email", component: SendEmailPageComponent },
+  { path: "tools/external-requests", component: ExternalRequestsComponent },
+  {
+    path: "tools/external-requests/:id",
+    component: ExternalRequestDetailComponent,
+  },
 
   { path: "companies", component: CompaniesAdminPageComponent },
   {
@@ -88,6 +96,7 @@ const routes: Routes = [
   { path: "github/chats", component: GitHubChatsPageComponent },
   { path: "github/processing-jobs", component: GitHubJobsPageComponent },
 
+  { path: "ai-test", component: AiTestComponent },
   { path: "openai-prompts", component: OpenAiPromptsAdminPageComponent },
   {
     path: "salaries/historical-data-templates",

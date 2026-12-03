@@ -68,7 +68,8 @@ Module: `src/app/modules/admin/`, gated by `AuthGuard` + `AdminGuard` at the roo
 - Users, companies, company-review approval, vacancy moderation (`/admin/vacancies` — read-only fields; status move to Draft/Closed and restore), surveys
 - Salary admin, "not-in-stats" salaries, sourced/imported salaries, historical-data templates
 - Interview-template moderation
-- OpenAI prompt management
+- OpenAI prompt management and AI diagnostics with editable provider, model and message
+- External request journal with filters, estimated costs, and retained request and response details
 - Telegram integrations: user settings, bot configurations, stat-data subscriptions, review-stat subscriptions, job-posting subscriptions
 - GitHub integrations: profiles, chats, processing jobs
 - M2M (machine-to-machine) clients: list, create, detail

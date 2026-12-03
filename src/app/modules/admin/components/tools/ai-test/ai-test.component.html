@@ -1,0 +1,133 @@
+<app-page-header>Проверка ИИ</app-page-header>
+
+<div class="container my-4">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="card">
+        <div class="card-body">
+          <div class="row g-3 mb-3">
+            <div class="col-sm">
+              <label for="ai-provider" class="form-label">Провайдер</label>
+              <select
+                id="ai-provider"
+                class="form-select"
+                formControlName="provider"
+              >
+                <option value="openai">OpenAI</option>
+                <option value="claude">Claude</option>
+              </select>
+            </div>
+            @if (provider() === "openai") {
+              <div class="col-sm">
+                <label for="ai-api-mode" class="form-label">API</label>
+                <select
+                  id="ai-api-mode"
+                  class="form-select"
+                  formControlName="apiMode"
+                >
+                  <option value="chat">Chat Completions</option>
+                  <option value="responses">Responses</option>
+                </select>
+              </div>
+            }
+          </div>
+          <div class="mb-3">
+            <label for="ai-model" class="form-label">ID модели</label>
+            <input
+              id="ai-model"
+              formControlName="model"
+              class="form-control"
+              aria-describedby="ai-model-hint"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div id="ai-model-hint" class="form-text">
+              Укажите любую модель или оставьте поле пустым, чтобы использовать
+              модель по умолчанию.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="ai-message" class="form-label">Сообщение</label>
+            <textarea
+              id="ai-message"
+              formControlName="message"
+              class="form-control"
+              rows="5"
+              maxlength="4000"
+              required
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="
+              isSending() || form.invalid || !form.controls.message.value.trim()
+            "
+          >
+            {{ isSending() ? "Отправляем…" : "Отправить запрос" }}
+          </button>
+          <p class="form-text mb-0">
+            Запрос отправляется провайдеру и может расходовать токены.
+          </p>
+        </div>
+      </form>
+      @if (requestError()) {
+        <div role="alert" class="alert alert-danger mt-3">
+          Не удалось выполнить проверку. Проверьте доступ к API и повторите
+          запрос.
+        </div>
+      }
+    </div>
+
+    <div class="col-lg-5" aria-live="polite">
+      @if (isSending()) {
+        <p role="status" class="text-body-secondary">
+          Ожидаем ответ провайдера…
+        </p>
+      }
+      @if (result(); as diagnostic) {
+        <section class="card" aria-labelledby="ai-result-title">
+          <div class="card-body">
+            <h2 class="h5" id="ai-result-title">
+              {{
+                diagnostic.success
+                  ? "Запрос выполнен"
+                  : "Запрос завершился ошибкой"
+              }}
+            </h2>
+            @if (diagnostic.model || diagnostic.statusCode !== null) {
+              <div class="text-body-secondary integration-id mb-3">
+                @if (diagnostic.model) {
+                  <span>{{ diagnostic.model }}</span>
+                }
+                @if (diagnostic.statusCode !== null) {
+                  <span class="ms-2">HTTP {{ diagnostic.statusCode }}</span>
+                }
+              </div>
+            }
+            @if (diagnostic.error) {
+              <p class="text-danger integration-id">{{ diagnostic.error }}</p>
+            }
+            @if (diagnostic.text) {
+              <pre class="integration-text">{{ diagnostic.text }}</pre>
+            }
+            <app-integration-usage [usage]="diagnostic"></app-integration-usage>
+            @if (diagnostic.logId) {
+              <a
+                class="btn btn-outline-secondary btn-sm mt-3"
+                [routerLink]="[
+                  '/admin/tools/external-requests',
+                  diagnostic.logId,
+                ]"
+              >
+                Открыть запись в журнале
+              </a>
+            }
+          </div>
+        </section>
+      }
+    </div>
+  </div>
+</div>
