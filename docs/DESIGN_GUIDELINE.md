@@ -14,7 +14,7 @@ A comprehensive design system for techinterview.space focused on readability, co
 4. [Spacing & Layout](#4-spacing--layout)
 5. [Shadow System](#5-shadow-system)
 6. [Components](#6-components)
-7. [Dark Mode](#7-dark-mode)
+7. [Browser Appearance](#7-browser-appearance)
 8. [CSS Variables Reference](#8-css-variables-reference)
 9. [Accessibility](#9-accessibility)
 10. [Code Patterns](#10-code-patterns)
@@ -27,10 +27,10 @@ A comprehensive design system for techinterview.space focused on readability, co
 
 | Principle           | Description                                                         |
 | ------------------- | ------------------------------------------------------------------- |
-| **Eye Comfort**     | Warm paper tones and soft colors reduce strain for extended reading |
+| **Eye Comfort**     | Soft, low-glare surfaces support extended reading                  |
 | **Clear Hierarchy** | Consistent typography and spacing for easy scanning                 |
 | **Subtle Depth**    | Layered warm-tinted shadows create visual layers without harshness  |
-| **Warmth**          | Terracotta and sage accents create an inviting, approachable feel   |
+| **Warmth**          | Terracotta brings warmth to the cool gray light theme               |
 | **Consistency**     | Unified design language across all pages and components             |
 
 ### Target Users
@@ -41,8 +41,8 @@ Users who spend extended time reading company reviews, analyzing salary charts, 
 
 - **NOT** corporate cold blues
 - **NOT** harsh pure whites or blacks
-- **YES** warm, paper-like backgrounds
-- **YES** terracotta and sage accents
+- **YES** cool gray backgrounds
+- **YES** terracotta and deep blue solid buttons
 - **YES** friendly, rounded corners
 
 ---
@@ -51,78 +51,87 @@ Users who spend extended time reading company reviews, analyzing salary charts, 
 
 ### 2.1 Background Colors
 
-Warm paper tones that reduce eye strain:
+Cool gray surfaces distinguish page, section, and elevated backgrounds.
 
-| Variable              | Light Mode | Dark Mode | Usage                                      |
-| --------------------- | ---------- | --------- | ------------------------------------------ |
-| `--warm-bg-primary`   | `#fffbf7`  | `#1a1816` | Main page background                       |
-| `--warm-bg-secondary` | `#fef7f0`  | `#231f1d` | Alternating sections, card headers/footers |
-| `--warm-bg-tertiary`  | `#fff9f2`  | `#2a2523` | Subtle variations                          |
-| `--warm-bg-accent`    | `#fdf4e8`  | `#332d2a` | Highlighted areas, hover states            |
-| `--warm-bg-elevated`  | `#ffffff`  | `#3a3331` | Cards, modals, elevated surfaces           |
-| `--warm-bg-inverse`   | `#3d3d3d`  | `#f5f2f0` | Inverted backgrounds                       |
+| Variable              | Color     | Usage                                      |
+| --------------------- | --------- | ------------------------------------------ |
+| `--warm-bg-primary`   | `#f2f4f7` | Main page background                       |
+| `--warm-bg-secondary` | `#e9edf3` | Alternating sections, card headers/footers |
+| `--warm-bg-tertiary`  | `#f6f8fb` | Subtle variations                          |
+| `--warm-bg-accent`    | `#e7edf4` | Highlighted areas, hover states            |
+| `--warm-bg-elevated`  | `#fcfdfe` | Cards, modals, elevated surfaces           |
+| `--warm-bg-inverse`   | `#3d3d3d` | Inverted backgrounds                       |
 
 ### 2.2 Text Colors
 
 Warm grays for reduced eye strain (not pure black):
 
-| Variable                | Light Mode | Dark Mode | Usage                         |
-| ----------------------- | ---------- | --------- | ----------------------------- |
-| `--warm-text-primary`   | `#3d3d3d`  | `#e8e4e1` | Body text                     |
-| `--warm-text-secondary` | `#5c5c5c`  | `#b8b2ad` | Secondary text, descriptions  |
-| `--warm-text-muted`     | `#7a7a7a`  | `#8a8480` | Captions, hints, placeholders |
-| `--warm-text-heading`   | `#2d2d2d`  | `#f5f2f0` | Headings                      |
-| `--warm-text-inverse`   | `#f5f5f5`  | `#1a1816` | Text on dark backgrounds      |
+| Variable                | Color     | Usage                         |
+| ----------------------- | --------- | ----------------------------- |
+| `--warm-text-primary`   | `#3d3d3d` | Body text                     |
+| `--warm-text-secondary` | `#5c5c5c` | Secondary text, descriptions  |
+| `--warm-text-muted`     | `#6b6b6b` | Captions, hints, placeholders |
+| `--warm-text-heading`   | `#2d2d2d` | Headings                      |
+| `--warm-text-inverse`   | `#f5f5f5` | Text on dark backgrounds      |
 
 ### 2.3 Accent Colors
 
-The signature warm palette:
+Solid button fills use dedicated tokens.
 
-| Variable                        | Light Mode | Dark Mode | Usage                                                 |
-| ------------------------------- | ---------- | --------- | ----------------------------------------------------- |
-| `--warm-accent-primary`         | `#e07a5f`  | `#e8937b` | **Terracotta** - Primary buttons, links, focus states |
-| `--warm-accent-primary-hover`   | `#c96a52`  | `#f0a892` | Hover state for primary                               |
-| `--warm-accent-secondary`       | `#81b29a`  | `#95c4ad` | **Sage** - Success, secondary actions                 |
-| `--warm-accent-secondary-hover` | `#6fa089`  | `#a8d4be` | Hover state for secondary                             |
-| `--warm-accent-tertiary`        | `#f2cc8f`  | `#f5d9a8` | **Gold** - Highlights, warnings                       |
-| `--warm-accent-soft`            | `#f4a261`  | `#f7b57d` | **Orange** - CTAs, attention elements                 |
+| Variable                        | Color     | Usage            |
+| ------------------------------- | --------- | ---------------- |
+| `--warm-btn-primary-bg`          | `#a74732` | Terracotta       |
+| `--warm-btn-primary-hover-bg`    | `#8d3929` | Terracotta hover |
+| `--warm-btn-secondary-bg`        | `#233b5a` | Deep blue        |
+| `--warm-btn-secondary-hover-bg`  | `#192c45` | Deep blue hover  |
+
+Shared accent tokens are used by links, focus indicators, and other components.
+
+| Variable                        | Color     | Usage                                   |
+| ------------------------------- | --------- | --------------------------------------- |
+| `--warm-accent-primary`         | `#e07a5f` | **Terracotta** - Links and focus states |
+| `--warm-accent-primary-hover`   | `#c96a52` | Hover state for primary                 |
+| `--warm-accent-secondary`       | `#81b29a` | **Sage** - Success, secondary actions   |
+| `--warm-accent-secondary-hover` | `#6fa089` | Hover state for secondary               |
+| `--warm-accent-tertiary`        | `#f2cc8f` | **Gold** - Highlights, warnings         |
+| `--warm-accent-soft`            | `#f4a261` | **Orange** - CTAs, attention elements   |
 
 ### 2.4 Semantic Colors
 
-| Variable            | Light Mode | Dark Mode                | Usage                       |
-| ------------------- | ---------- | ------------------------ | --------------------------- |
-| `--warm-danger`     | `#d95550`  | `#e57373`                | Errors, destructive actions |
-| `--warm-danger-bg`  | `#fef2f2`  | `rgba(229,115,115,0.15)` | Danger background           |
-| `--warm-warning`    | `#e9a820`  | `#f5bc4c`                | Warnings                    |
-| `--warm-warning-bg` | `#fffbeb`  | `rgba(245,188,76,0.15)`  | Warning background          |
-| `--warm-success`    | `#81b29a`  | `#95c4ad`                | Success states              |
-| `--warm-success-bg` | `#f0fdf4`  | `rgba(149,196,173,0.15)` | Success background          |
-| `--warm-info`       | `#6fa8c7`  | `#8fc1db`                | Information                 |
-| `--warm-info-bg`    | `#eff6ff`  | `rgba(143,193,219,0.15)` | Info background             |
+| Variable            | Color     | Usage                       |
+| ------------------- | --------- | --------------------------- |
+| `--warm-danger`     | `#d95550` | Errors, destructive actions |
+| `--warm-danger-bg`  | `#fef2f2` | Danger background           |
+| `--warm-warning`    | `#e9a820` | Warnings                    |
+| `--warm-warning-bg` | `#fffbeb` | Warning background          |
+| `--warm-success`    | `#81b29a` | Success states              |
+| `--warm-success-bg` | `#f0fdf4` | Success background          |
+| `--warm-info`       | `#6fa8c7` | Information                 |
+| `--warm-info-bg`    | `#eff6ff` | Info background             |
 
 ### 2.5 Border & Divider Colors
 
-| Variable               | Light Mode             | Dark Mode                | Usage             |
-| ---------------------- | ---------------------- | ------------------------ | ----------------- |
-| `--warm-border-color`  | `rgba(61,45,35,0.12)`  | `rgba(255,251,247,0.08)` | Subtle borders    |
-| `--warm-border-strong` | `rgba(61,45,35,0.20)`  | `rgba(255,251,247,0.15)` | Prominent borders |
-| `--warm-border-focus`  | `rgba(224,122,95,0.5)` | `rgba(232,147,123,0.5)`  | Focus rings       |
-| `--warm-divider`       | `rgba(61,45,35,0.08)`  | `rgba(255,251,247,0.06)` | Section dividers  |
+| Variable               | Color                  | Usage             |
+| ---------------------- | ---------------------- | ----------------- |
+| `--warm-border-color`  | `rgba(61,45,35,0.12)`  | Subtle borders    |
+| `--warm-border-strong` | `rgba(61,45,35,0.20)`  | Prominent borders |
+| `--warm-border-focus`  | `rgba(224,122,95,0.5)` | Focus rings       |
+| `--warm-divider`       | `rgba(61,45,35,0.08)`  | Section dividers  |
 
 ### 2.6 Chart Colors
 
 Consistent palette for data visualization:
 
-| Variable            | Light Mode            | Dark Mode                | Usage                  |
-| ------------------- | --------------------- | ------------------------ | ---------------------- |
-| `--warm-chart-1`    | `#e07a5f`             | `#e8937b`                | Primary chart color    |
-| `--warm-chart-2`    | `#81b29a`             | `#95c4ad`                | Secondary chart color  |
-| `--warm-chart-3`    | `#f2cc8f`             | `#f5d9a8`                | Tertiary chart color   |
-| `--warm-chart-4`    | `#f4a261`             | `#f7b57d`                | Quaternary chart color |
-| `--warm-chart-5`    | `#6fa8c7`             | `#8fc1db`                | Quinary chart color    |
-| `--warm-chart-6`    | `#c4a1d4`             | `#d4b8e0`                | Senary chart color     |
-| `--warm-chart-grid` | `rgba(61,45,35,0.08)` | `rgba(255,251,247,0.06)` | Grid lines             |
-| `--warm-chart-text` | `#5c5c5c`             | `#b8b2ad`                | Axis labels            |
+| Variable            | Color                 | Usage                  |
+| ------------------- | --------------------- | ---------------------- |
+| `--warm-chart-1`    | `#e07a5f`             | Primary chart color    |
+| `--warm-chart-2`    | `#81b29a`             | Secondary chart color  |
+| `--warm-chart-3`    | `#f2cc8f`             | Tertiary chart color   |
+| `--warm-chart-4`    | `#f4a261`             | Quaternary chart color |
+| `--warm-chart-5`    | `#6fa8c7`             | Quinary chart color    |
+| `--warm-chart-6`    | `#c4a1d4`             | Senary chart color     |
+| `--warm-chart-grid` | `rgba(61,45,35,0.08)` | Grid lines             |
+| `--warm-chart-text` | `#5c5c5c`             | Axis labels            |
 
 ---
 
@@ -217,15 +226,9 @@ Layered, warm-tinted shadows for natural depth:
 ### 5.1 Shadow Variables
 
 ```scss
-// Shadow colors (warm-tinted)
---warm-shadow-color: rgba(61, 45, 35, 0.08); // Light mode
+--warm-shadow-color: rgba(61, 45, 35, 0.08);
 --warm-shadow-color-medium: rgba(61, 45, 35, 0.12);
 --warm-shadow-color-strong: rgba(61, 45, 35, 0.16);
-
-// Dark mode shadows
---warm-shadow-color: rgba(0, 0, 0, 0.25);
---warm-shadow-color-medium: rgba(0, 0, 0, 0.35);
---warm-shadow-color-strong: rgba(0, 0, 0, 0.45);
 ```
 
 ### 5.2 Shadow Levels
@@ -286,26 +289,26 @@ Two-layer elevation — a tight contact shadow plus a contained ambient layer wi
 
 ```scss
 .btn-primary {
-  background-color: var(--warm-accent-primary);
+  background-color: var(--warm-btn-primary-bg);
   border-color: var(--warm-accent-primary);
   color: white;
   border-radius: $radius-md;
   font-weight: 600;
 
   &:hover:not(:disabled) {
-    background-color: var(--warm-accent-primary-hover);
+    background-color: var(--warm-btn-primary-hover-bg);
     transform: translateY(-1px);
     box-shadow: $shadow-md;
   }
 }
 ```
 
-#### Secondary Button (Sage)
+#### Secondary Button (Deep Blue)
 
 ```scss
 .btn-secondary {
-  background-color: var(--warm-accent-secondary);
-  border-color: var(--warm-accent-secondary);
+  background-color: var(--warm-btn-secondary-bg);
+  border-color: var(--warm-secondary);
   color: white;
 }
 ```
@@ -465,85 +468,9 @@ Two-layer elevation — a tight contact shadow plus a contained ambient layer wi
 
 ---
 
-## 7. Dark Mode
+## 7. Browser Appearance
 
-### 7.1 Implementation
-
-Dark mode is implemented using CSS custom properties with three detection methods:
-
-1. **System Preference**: `@media (prefers-color-scheme: dark)`
-2. **Manual Override**: `[data-theme="dark"]` attribute on `<html>`
-3. **Force Light**: `[data-theme="light"]` overrides system dark mode
-
-### 7.2 Theme Service
-
-```typescript
-// theme.service.ts
-@Injectable({ providedIn: "root" })
-export class ThemeService {
-  private readonly THEME_KEY = "preferred-theme";
-  currentTheme$ = new BehaviorSubject<"light" | "dark" | "system">("system");
-
-  setTheme(theme: "light" | "dark" | "system"): void {
-    const root = document.documentElement;
-
-    if (theme === "system") {
-      root.removeAttribute("data-theme");
-    } else {
-      root.setAttribute("data-theme", theme);
-    }
-
-    localStorage.setItem(this.THEME_KEY, theme);
-    this.currentTheme$.next(theme);
-  }
-}
-```
-
-### 7.3 Theme Toggle Button
-
-```scss
-.theme-toggle-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background-color: var(--warm-bg-accent);
-  border: 1px solid var(--warm-border-color);
-  color: var(--warm-text-secondary);
-
-  &:hover {
-    background-color: var(--warm-accent-primary);
-    color: white;
-    transform: scale(1.05);
-  }
-}
-```
-
-### 7.4 Smooth Transitions
-
-```scss
-// Applied globally
-* {
-  transition: var(--theme-transition);
-}
-
-// Theme transition variable
---theme-transition:
-  background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
-  box-shadow 0.3s ease;
-
-// Disable on initial load
-.no-transitions * {
-  transition: none !important;
-}
-```
-
-### 7.5 Image Handling in Dark Mode
-
-```scss
-[data-theme="dark"] img:not(.no-dim):not(.logo-image) {
-  filter: brightness(0.92);
-}
-```
+The site uses a single light palette. The `color-scheme` metadata in `src/index.html` and the global `color-scheme: only light` rule keep native browser controls in that palette. The `theme-color` metadata matches the page background.
 
 ---
 
@@ -559,17 +486,17 @@ export class ThemeService {
   --warm-font-mono: "JetBrains Mono", ...; // code, monospace data
 
   // Backgrounds
-  --warm-bg-primary: #fffbf7;
-  --warm-bg-secondary: #fef7f0;
-  --warm-bg-tertiary: #fff9f2;
-  --warm-bg-accent: #fdf4e8;
-  --warm-bg-elevated: #ffffff;
+  --warm-bg-primary: #f2f4f7;
+  --warm-bg-secondary: #e9edf3;
+  --warm-bg-tertiary: #f6f8fb;
+  --warm-bg-accent: #e7edf4;
+  --warm-bg-elevated: #fcfdfe;
   --warm-bg-inverse: #3d3d3d;
 
   // Text
   --warm-text-primary: #3d3d3d;
   --warm-text-secondary: #5c5c5c;
-  --warm-text-muted: #7a7a7a;
+  --warm-text-muted: #6b6b6b;
   --warm-text-heading: #2d2d2d;
   --warm-text-inverse: #f5f5f5;
 
@@ -580,6 +507,12 @@ export class ThemeService {
   --warm-accent-secondary-hover: #6fa089;
   --warm-accent-tertiary: #f2cc8f;
   --warm-accent-soft: #f4a261;
+
+  // Solid button fills
+  --warm-btn-primary-bg: #a74732;
+  --warm-btn-primary-hover-bg: #8d3929;
+  --warm-btn-secondary-bg: #233b5a;
+  --warm-btn-secondary-hover-bg: #192c45;
 
   // Semantic
   --warm-danger: #d95550;
@@ -603,21 +536,21 @@ export class ThemeService {
   --warm-shadow-color-strong: rgba(61, 45, 35, 0.16);
 
   // Input
-  --warm-input-bg: #ffffff;
+  --warm-input-bg: var(--warm-bg-elevated);
   --warm-input-border: rgba(61, 45, 35, 0.2);
   --warm-input-focus-border: #e07a5f;
   --warm-input-focus-ring: rgba(224, 122, 95, 0.25);
 
   // Card
-  --warm-card-bg: #ffffff;
+  --warm-card-bg: var(--warm-bg-elevated);
   --warm-card-border: rgba(61, 45, 35, 0.08);
 
   // Modal
   --warm-modal-overlay: rgba(45, 45, 45, 0.5);
-  --warm-modal-bg: #ffffff;
+  --warm-modal-bg: var(--warm-bg-elevated);
 
   // Navbar
-  --warm-navbar-bg: #fffbf7;
+  --warm-navbar-bg: var(--warm-bg-primary);
   --warm-navbar-border: rgba(61, 45, 35, 0.1);
 
   // Footer
@@ -636,7 +569,7 @@ export class ThemeService {
   --warm-chart-text: #5c5c5c;
 
   // Code
-  --warm-code-bg: #fef7f0;
+  --warm-code-bg: var(--warm-bg-secondary);
   --warm-code-text: #3d3d3d;
   --warm-code-border: rgba(61, 45, 35, 0.12);
 
@@ -646,14 +579,9 @@ export class ThemeService {
   --warm-table-border: rgba(61, 45, 35, 0.1);
 
   // Scrollbar
-  --warm-scrollbar-track: #fef7f0;
+  --warm-scrollbar-track: var(--warm-bg-secondary);
   --warm-scrollbar-thumb: rgba(61, 45, 35, 0.2);
   --warm-scrollbar-thumb-hover: rgba(61, 45, 35, 0.35);
-
-  // Transition
-  --theme-transition:
-    background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
-    box-shadow 0.3s ease;
 }
 ```
 
@@ -694,14 +622,7 @@ $transition-slow: 0.32s var(--ease-out-quart);
 
 ### 9.1 Color Contrast
 
-All color combinations meet WCAG AA standards (4.5:1 minimum):
-
-| Combination              | Light Mode | Dark Mode |
-| ------------------------ | ---------- | --------- |
-| Body text on background  | 7.5:1      | 8.2:1     |
-| Muted text on background | 4.8:1      | 4.5:1     |
-| Links on background      | 4.6:1      | 5.1:1     |
-| Heading text             | 10.2:1     | 11.5:1    |
+Evaluate text against the surface where it appears. Use a contrast ratio of at least 4.5:1 for regular text and 3:1 for large text.
 
 ### 9.2 Focus States
 
@@ -800,7 +721,7 @@ Implemented globally in `styles.scss`. Animations and transitions collapse to ne
   border: 1px solid var(--warm-border-color);
 
   // Bad - hardcoded colors
-  // background-color: #fffbf7;
+  // background-color: #f2f4f7;
   // color: #3d3d3d;
 }
 ```
@@ -879,23 +800,22 @@ src/
 
 ## Quick Reference Card
 
-| Element          | Background                | Text                    | Accent            | Radius |
-| ---------------- | ------------------------- | ----------------------- | ----------------- | ------ |
-| Page             | `--warm-bg-primary`       | `--warm-text-primary`   | -                 | -      |
-| Card             | `--warm-card-bg`          | `--warm-text-primary`   | -                 | 14px   |
-| Button Primary   | `--warm-accent-primary`   | white                   | -                 | 10px   |
-| Button Secondary | `--warm-accent-secondary` | white                   | -                 | 10px   |
-| Input            | `--warm-input-bg`         | `--warm-text-primary`   | Focus: terracotta | 10px   |
-| Heading          | -                         | `--warm-text-heading`   | -                 | -      |
-| Link             | -                         | `--warm-accent-primary` | Hover: darker     | -      |
-| Badge            | `--warm-accent-*`         | white                   | -                 | full   |
-| Modal            | `--warm-modal-bg`         | `--warm-text-primary`   | -                 | 16px   |
+| Element          | Background                        | Text                    | Accent            | Radius |
+| ---------------- | --------------------------------- | ----------------------- | ----------------- | ------ |
+| Page             | `--warm-bg-primary`               | `--warm-text-primary`   | -                 | -      |
+| Card             | `--warm-card-bg`                  | `--warm-text-primary`   | -                 | 14px   |
+| Button Primary   | `--warm-btn-primary-bg`           | white                   | -                 | 10px   |
+| Button Secondary | `--warm-btn-secondary-bg`         | white                   | -                 | 10px   |
+| Input            | `--warm-input-bg`                 | `--warm-text-primary`   | Focus: terracotta | 10px   |
+| Heading          | -                                 | `--warm-text-heading`   | -                 | -      |
+| Link             | -                                 | `--warm-accent-primary` | Hover: darker     | -      |
+| Badge            | `--warm-accent-*`                 | white                   | -                 | full   |
+| Modal            | `--warm-modal-bg`                 | `--warm-text-primary`   | -                 | 16px   |
 
 ---
 
 ## Changelog
 
 - **Initial Version**: Warm & Friendly theme implementation
-- **Dark Mode**: Full dark mode support with system preference detection
 - **Components**: Cards, buttons, forms, tables, charts styled consistently
 - **2026 Refresh** (identity-preserving): serif reserved for display/headings — data, stats, and table headers moved to tabular sans (`.font-numeric`); cards tightened to `$radius-card` (14px) with hairline-border + defined-shadow elevation; two-layer shadow ramp; exponential ease-out transition curves (`--ease-out-quart/expo`); softer warm paper-grain background; `prefers-reduced-motion` guard added in code. Defined the previously-undefined `--warm-font-heading` / `--warm-font-body` / `--warm-font-mono` CSS variables (referenced across components but never declared); data values that referenced the heading var (ratings, stat values, salary table headers) repointed to `--warm-font-body`.

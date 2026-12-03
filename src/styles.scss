@@ -1,10 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════════════════════
    TECHINTERVIEW.SPACE - Global Styles
-   Warm & Friendly Theme with Dark/Light Mode Support
+   Warm & Friendly Theme
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 /* Importing dependencies */
 @use "sass:color";
+$enable-dark-mode: false;
 @import "bootstrap/scss/bootstrap";
 @import "bootstrap-icons/font/bootstrap-icons.css";
 @import "_colors";
@@ -15,6 +16,7 @@
    ───────────────────────────────────────────────────────────────────────────────── */
 
 html {
+  color-scheme: only light;
   scroll-behavior: smooth;
 }
 
@@ -109,7 +111,7 @@ a {
 /* ─────────────────────────────────────────────────────────────────────────────────
    MOTION PREFERENCES
    Honor the OS reduced-motion setting: collapse animation and lift/scale effects
-   to near-instant while leaving theme color crossfades intact.
+   to near-instant.
    ───────────────────────────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -291,10 +293,17 @@ input.ng-touched.ng-valid {
   border-radius: $radius-md;
 }
 
+.btn-primary {
+  --bs-btn-bg: var(--warm-btn-primary-bg);
+  --bs-btn-hover-bg: var(--warm-btn-primary-hover-bg);
+  --bs-btn-active-bg: var(--warm-btn-primary-hover-bg);
+  --bs-btn-disabled-bg: var(--warm-btn-primary-bg);
+}
+
 /* Primary button - Terracotta accent */
 .btn-primary,
 .btn-purple {
-  background-color: var(--warm-accent-primary);
+  background-color: var(--warm-btn-primary-bg);
   border-color: var(--warm-accent-primary);
   color: white;
   border-radius: $radius-md;
@@ -305,7 +314,7 @@ input.ng-touched.ng-valid {
     box-shadow $transition-fast;
 
   &:hover:not(:disabled) {
-    background-color: var(--warm-accent-primary-hover);
+    background-color: var(--warm-btn-primary-hover-bg);
     border-color: var(--warm-accent-primary-hover);
     color: white;
     transform: translateY(-1px);
@@ -322,7 +331,7 @@ input.ng-touched.ng-valid {
 
   &:disabled,
   &.disabled {
-    background-color: var(--warm-accent-primary);
+    background-color: var(--warm-btn-primary-bg);
     border-color: var(--warm-accent-primary);
     color: white;
     opacity: 0.5;
@@ -330,23 +339,28 @@ input.ng-touched.ng-valid {
   }
 }
 
-/* Secondary button - Dark */
+/* Secondary button */
 .btn-secondary {
-  background-color: var(--warm-secondary);
+  --bs-btn-bg: var(--warm-btn-secondary-bg);
+  --bs-btn-hover-bg: var(--warm-btn-secondary-hover-bg);
+  --bs-btn-active-bg: var(--warm-btn-secondary-hover-bg);
+  --bs-btn-disabled-bg: var(--warm-btn-secondary-bg);
+
+  background-color: var(--warm-btn-secondary-bg);
   border-color: var(--warm-secondary);
   color: white;
   border-radius: $radius-md;
   font-weight: 600;
 
   &:hover:not(:disabled) {
-    background-color: var(--warm-secondary-hover);
+    background-color: var(--warm-btn-secondary-hover-bg);
     border-color: var(--warm-secondary-hover);
     color: white;
   }
 
   &:disabled,
   &.disabled {
-    background-color: var(--warm-secondary);
+    background-color: var(--warm-btn-secondary-bg);
     border-color: var(--warm-secondary);
     color: white;
     opacity: 0.5;
@@ -588,28 +602,6 @@ ul.no-bullets {
   background-color: var(--warm-info) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    .badge.bg-primary,
-    .badge.bg-secondary,
-    .badge.bg-success,
-    .badge.bg-danger,
-    .badge.bg-info {
-      color: #1a1816 !important;
-    }
-  }
-}
-
-:root[data-theme="dark"] {
-  .badge.bg-primary,
-  .badge.bg-secondary,
-  .badge.bg-success,
-  .badge.bg-danger,
-  .badge.bg-info {
-    color: #1a1816 !important;
-  }
-}
-
 /* ─────────────────────────────────────────────────────────────────────────────────
    SPACING UTILITIES
    ───────────────────────────────────────────────────────────────────────────────── */
@@ -753,7 +745,7 @@ ul.no-bullets {
   letter-spacing: -0.01em;
 }
 
-/* Bootstrap text utility overrides for dark mode */
+/* Bootstrap text utilities use the site palette */
 .text-muted {
   color: var(--warm-text-muted) !important;
 }
@@ -766,7 +758,7 @@ ul.no-bullets {
   color: var(--warm-text-secondary) !important;
 }
 
-/* Bootstrap background utility overrides for dark mode */
+/* Bootstrap background utilities use the site palette */
 .bg-light {
   background-color: var(--warm-bg-accent) !important;
   color: var(--warm-text-primary) !important;

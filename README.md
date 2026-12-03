@@ -62,8 +62,7 @@ This project uses the **Warm & Friendly** design theme - a carefully crafted vis
 
 ### Key Features
 
-- **Warm color palette**: Paper-like backgrounds (`#fffbf7`) with terracotta (`#e07a5f`) and sage (`#81b29a`) accents
-- **Dark mode support**: Full light/dark theme switching with system preference detection
+- **Light palette** with cool gray backgrounds and terracotta and deep blue buttons
 - **Typography**: Lora (serif) for headings, Nunito (sans-serif) for body text
 - **Soft shadows**: Warm-tinted layered shadows for natural depth
 - **Accessibility**: WCAG AA compliant color contrasts
@@ -72,8 +71,10 @@ This project uses the **Warm & Friendly** design theme - a carefully crafted vis
 
 | Color | Hex | Usage |
 |-------|-----|-------|
-| Terracotta | `#e07a5f` | Primary accent, buttons, links |
-| Sage | `#81b29a` | Secondary accent, success states |
+| Cool gray | `#f2f4f7` | Page background |
+| Terracotta | `#a74732` | Primary button fill |
+| Deep blue | `#233b5a` | Secondary button fill |
+| Sage | `#81b29a` | Success states |
 | Gold | `#f2cc8f` | Highlights, warnings |
 | Orange | `#f4a261` | CTAs, attention elements |
 

@@ -3,7 +3,6 @@ import { Router } from "@angular/router";
 import { UserRole } from "@models/enums";
 import { ApplicationUserExtended } from "@models/extended";
 import { AuthService } from "@shared/services/auth/auth.service";
-import { ThemeService } from "@shared/services/theme/theme.service";
 
 interface NavbarLink {
   title: string;
@@ -39,7 +38,6 @@ export class NavbarComponent implements OnInit {
   constructor(
     private readonly authService: AuthService,
     private readonly router: Router,
-    public readonly themeService: ThemeService,
   ) { }
 
   ngOnInit(): void {
@@ -201,9 +199,5 @@ export class NavbarComponent implements OnInit {
   logout(): void {
     this.authService.signout();
     this.router.navigate(["/"]);
-  }
-
-  toggleTheme(): void {
-    this.themeService.toggleTheme();
   }
 }

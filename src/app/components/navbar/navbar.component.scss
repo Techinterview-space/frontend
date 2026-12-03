@@ -78,47 +78,6 @@
   margin: 0.5rem 0;
 }
 
-// Theme toggle button
-.theme-toggle-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border-radius: 50%;
-  background-color: var(--warm-bg-accent);
-  border: 1px solid var(--warm-border-color);
-  color: var(--warm-text-secondary);
-  transition: all 0.2s ease;
-  cursor: pointer;
-
-  i {
-    font-size: 1.1rem;
-    transition: transform 0.3s ease;
-  }
-
-  &:hover {
-    background-color: var(--warm-accent-primary);
-    border-color: var(--warm-accent-primary);
-    color: var(--warm-btn-contrast-text);
-    transform: scale(1.05);
-
-    i {
-      transform: rotate(15deg);
-    }
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-
-  &:focus {
-    box-shadow: 0 0 0 3px var(--warm-input-focus-ring);
-    outline: none;
-  }
-}
-
 // Mobile navbar toggler
 .navbar-toggler {
   padding: 0.5rem 0.75rem;
@@ -160,11 +119,6 @@
 
   .nav-item {
     margin: 0.25rem 0;
-  }
-
-  .theme-toggle-btn {
-    margin-left: 0;
-    margin-top: 0.5rem;
   }
 
   .dropdown-menu {

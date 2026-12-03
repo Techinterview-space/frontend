@@ -106,7 +106,6 @@ The design system enforces:
 
 - Colours via CSS custom properties (`var(--warm-bg-primary)`, …).
 - Spacing/radius/shadows via SCSS variables (`$space-*`, `$radius-*`, `$shadow-*`).
-- Both light and dark themes work out of the box.
 
 A hardcoded hex colour or pixel value in a component will pass review only by mistake. See [DESIGN_GUIDELINE.md](DESIGN_GUIDELINE.md).
 

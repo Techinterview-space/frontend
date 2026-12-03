@@ -150,9 +150,7 @@ export class PeopleByGradesChartComponent implements OnInit {
     return result;
   }
 
-  // Grades are an ordered scale, so they map onto the sequential warm ramp
-  // (--warm-grade-*) rather than the categorical grade-badge colors used
-  // elsewhere. CSS variables keep the bars light/dark-mode aware.
+  // Grades use the sequential ramp because seniority is an ordered scale.
   private gradeRampColors(grade: DeveloperGrade): { bg: string; on: string } {
     const band = this.gradeBand(grade);
     return {
