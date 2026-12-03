@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru" class="h-100 no-transitions">
+<html lang="ru" class="h-100">
 
 <head>
   <meta charset="utf-8" />
@@ -15,9 +15,8 @@
     content="Зарплаты в IT и отзывы о компаниях в Казахстане. Цифры, графики, звездочки. Всё как все мы любим" />
   <meta name="keywords" content="salaries, statistic, technical interview, interview, coding" />
   <meta name="copyright" content="Maxim Gorbatyuk" />
-  <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#fffbf7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1a1816" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="theme-color" content="#f2f4f7" />
 
   <meta property="og:title" content="Techinterview.space" />
   <meta property="og:description"
@@ -68,35 +67,6 @@
         }
       }
     </script>
-
-  <!-- Theme initialization script - runs before body to prevent flash -->
-  <script>
-    (function () {
-      // Check for saved theme preference or system preference
-      const savedTheme = localStorage.getItem("theme");
-      const systemPrefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-      ).matches;
-
-      // Apply theme to root element
-      if (
-        savedTheme === "dark" ||
-        (savedTheme === null && systemPrefersDark)
-      ) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      } else if (savedTheme === "light") {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-      // If no saved theme and system is light, don't set attribute (default light)
-
-      // Remove no-transitions class after page load to enable smooth transitions
-      window.addEventListener("load", function () {
-        setTimeout(function () {
-          document.documentElement.classList.remove("no-transitions");
-        }, 100);
-      });
-    })();
-  </script>
 </head>
 
 <body class="d-flex flex-column h-100">

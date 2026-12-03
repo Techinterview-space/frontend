@@ -10,7 +10,7 @@
 > 2. **`npm start` hits production.** It points at `https://api.techinterview.space`. Use `npm run start:local` to develop against `https://localhost:5001`.
 > 3. **Two render boundaries.** Some routes are SSR (`RenderMode.Server`), some are SPA (`RenderMode.Client`). See `src/app/app.routes.server.ts`. Code that touches `window`/`document`/`localStorage` must guard with `isPlatformBrowser` or use the mocks in `src/ssr-polyfills.ts`.
 > 4. **Custom `untilDestroyed`.** It is homegrown (`src/app/shared/subscriptions/until-destroyed.ts`), not `@ngneat/until-destroy`. Any component using it **must** declare `ngOnDestroy()`, even if empty, or it throws at runtime.
-> 5. **Theme is mandatory.** Hardcoded colors are forbidden. Use CSS variables from `src/_warm-theme.scss` and SCSS variables for spacing/radius/shadows. Components must work in both light and dark modes.
+> 5. **Theme is mandatory.** Hardcoded colors are forbidden. Use the light palette from `src/_warm-theme.scss` and SCSS variables for spacing/radius/shadows.
 
 This file is the source of truth for contributor and AI-assistant guidance. `CLAUDE.md` is a pointer that loads this file.
 
@@ -103,7 +103,6 @@ Follow the design guidelines in [docs/DESIGN_GUIDELINE.md](docs/DESIGN_GUIDELINE
 - **Never hardcode colors** — they must come from the warm-theme system in `src/_warm-theme.scss`.
 - **Use SCSS variables** for spacing (`$space-*`), border-radius (`$radius-*`), and shadows (`$shadow-*`).
 - **Use theme fonts**: Lora for headings, Nunito for body text, JetBrains Mono for code.
-- **Support dark mode** — components must work in both light and dark modes.
 - **Component SCSS** uses section dividers and `:host { display: block; }`.
 
 Reference files: `src/_warm-theme.scss`, `src/styles.scss`.

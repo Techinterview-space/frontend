@@ -1,26 +1,19 @@
 // ═══════════════════════════════════════════════════════════════════════════════
 // WARM & FRIENDLY THEME
 // A refined, comfortable design system optimized for long reading sessions
-// Supports both light and dark modes with smooth transitions
 // ═══════════════════════════════════════════════════════════════════════════════
 
 // ─────────────────────────────────────────────────────────────────────────────────
 // CSS CUSTOM PROPERTIES (CSS Variables)
-// These enable runtime theme switching without page reload
 // ─────────────────────────────────────────────────────────────────────────────────
 
 :root {
-  // ═══════════════════════════════════════════════════════════════════════════════
-  // LIGHT MODE (Default)
-  // Warm paper tones with terracotta and sage accents
-  // ═══════════════════════════════════════════════════════════════════════════════
-
-  // Backgrounds - Warm paper tones
-  --warm-bg-primary: #fffbf7;
-  --warm-bg-secondary: #fef7f0;
-  --warm-bg-tertiary: #fff9f2;
-  --warm-bg-accent: #fdf4e8;
-  --warm-bg-elevated: #ffffff;
+  // Backgrounds
+  --warm-bg-primary: #f2f4f7;
+  --warm-bg-secondary: #e9edf3;
+  --warm-bg-tertiary: #f6f8fb;
+  --warm-bg-accent: #e7edf4;
+  --warm-bg-elevated: #fcfdfe;
   --warm-bg-inverse: #3d3d3d;
 
   // Text - Warm grays for reduced eye strain
@@ -37,6 +30,12 @@
   --warm-accent-secondary-hover: #6fa089;
   --warm-accent-tertiary: #f2cc8f; // Gold
   --warm-accent-soft: #f4a261; // Orange
+
+  // Dedicated fills let solid buttons retain their existing borders and labels.
+  --warm-btn-primary-bg: #a74732;
+  --warm-btn-primary-hover-bg: #8d3929;
+  --warm-btn-secondary-bg: #233b5a;
+  --warm-btn-secondary-hover-bg: #192c45;
 
   // Semantic colors
   --warm-danger: #d95550;
@@ -65,18 +64,18 @@
   --warm-shadow-color-strong: rgba(61, 45, 35, 0.16);
 
   // Component-specific
-  --warm-input-bg: #ffffff;
+  --warm-input-bg: var(--warm-bg-elevated);
   --warm-input-border: rgba(61, 45, 35, 0.2);
   --warm-input-focus-border: #e07a5f;
   --warm-input-focus-ring: rgba(224, 122, 95, 0.25);
 
-  --warm-card-bg: #ffffff;
+  --warm-card-bg: var(--warm-bg-elevated);
   --warm-card-border: rgba(61, 45, 35, 0.08);
 
   --warm-modal-overlay: rgba(45, 45, 45, 0.5);
-  --warm-modal-bg: #ffffff;
+  --warm-modal-bg: var(--warm-bg-elevated);
 
-  --warm-navbar-bg: #fffbf7;
+  --warm-navbar-bg: var(--warm-bg-primary);
   --warm-navbar-border: rgba(61, 45, 35, 0.1);
 
   --warm-footer-bg: #3d3d3d;
@@ -111,7 +110,7 @@
   --warm-grade-unknown-on: #3d3d3d;
 
   // Code/monospace
-  --warm-code-bg: #fef7f0;
+  --warm-code-bg: var(--warm-bg-secondary);
   --warm-code-text: #3d3d3d;
   --warm-code-border: rgba(61, 45, 35, 0.12);
 
@@ -121,272 +120,19 @@
   --warm-table-border: rgba(61, 45, 35, 0.1);
 
   // Scrollbar
-  --warm-scrollbar-track: #fef7f0;
+  --warm-scrollbar-track: var(--warm-bg-secondary);
   --warm-scrollbar-thumb: rgba(61, 45, 35, 0.2);
   --warm-scrollbar-thumb-hover: rgba(61, 45, 35, 0.35);
-
-  // Button/badge text on accent backgrounds (white for contrast in both modes)
-  --warm-btn-contrast-text: #ffffff;
-
-  // Spinner
-  --warm-spinner-track: rgba(61, 45, 35, 0.15);
-
-  // Transitions
-  --theme-transition:
-    background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
-    box-shadow 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
-
-  // Easing curves — exponential ease-out for confident, non-bouncy motion
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// DARK MODE - System Preference Detection
-// Automatically activates when user's OS is set to dark mode
-// Can be overridden by manual [data-theme="light"] attribute
-// ═══════════════════════════════════════════════════════════════════════════════
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    // Backgrounds - Warm dark tones (not pure black)
-    --warm-bg-primary: #1a1816;
-    --warm-bg-secondary: #231f1d;
-    --warm-bg-tertiary: #2a2523;
-    --warm-bg-accent: #332d2a;
-    --warm-bg-elevated: #3a3331;
-    --warm-bg-inverse: #f5f2f0;
-
-    // Text - Comfortable for dark backgrounds
-    --warm-text-primary: #e8e4e1;
-    --warm-text-secondary: #b8b2ad;
-    --warm-text-muted: #9a9490;
-    --warm-text-heading: #f5f2f0;
-    --warm-text-inverse: #1a1816;
-
-    // Accent colors - Lightened for dark mode contrast
-    --warm-accent-primary: #e8937b;
-    --warm-accent-primary-hover: #f0a892;
-    --warm-accent-secondary: #95c4ad;
-    --warm-accent-secondary-hover: #a8d4be;
-    --warm-accent-tertiary: #f5d9a8;
-    --warm-accent-soft: #f7b57d;
-
-    // Semantic colors - Adjusted for dark backgrounds
-    --warm-danger: #e57373;
-    --warm-danger-bg: #382426;
-    --warm-warning: #f5bc4c;
-    --warm-warning-bg: #3b311e;
-    --warm-success: #95c4ad;
-    --warm-success-bg: #2c322d;
-    --warm-info: #8fc1db;
-    --warm-info-bg: #3e4c53;
-    --warm-warning-text: #f5d28a;
-    --warm-success-text: #b0dbc4;
-    --warm-info-text: #b8ddef;
-    --warm-secondary: #4a4545;
-    --warm-secondary-hover: #5a5555;
-
-    // Borders & Dividers
-    --warm-border-color: rgba(255, 251, 247, 0.08);
-    --warm-border-strong: rgba(255, 251, 247, 0.15);
-    --warm-border-focus: rgba(232, 147, 123, 0.5);
-    --warm-divider: rgba(255, 251, 247, 0.06);
-
-    // Shadows - Darker for dark mode
-    --warm-shadow-color: rgba(0, 0, 0, 0.25);
-    --warm-shadow-color-medium: rgba(0, 0, 0, 0.35);
-    --warm-shadow-color-strong: rgba(0, 0, 0, 0.45);
-
-    // Component-specific
-    --warm-input-bg: #2a2523;
-    --warm-input-border: rgba(255, 251, 247, 0.15);
-    --warm-input-focus-border: #e8937b;
-    --warm-input-focus-ring: rgba(232, 147, 123, 0.25);
-
-    --warm-card-bg: #2a2523;
-    --warm-card-border: rgba(255, 251, 247, 0.06);
-
-    --warm-modal-overlay: rgba(0, 0, 0, 0.7);
-    --warm-modal-bg: #2a2523;
-
-    --warm-navbar-bg: #1a1816;
-    --warm-navbar-border: rgba(255, 251, 247, 0.08);
-
-    --warm-footer-bg: #131211;
-    --warm-footer-text: #e8e4e1;
-    --warm-footer-muted: #8a8480;
-
-    // Chart colors - Lightened for visibility
-    --warm-chart-1: #e8937b;
-    --warm-chart-2: #95c4ad;
-    --warm-chart-3: #f5d9a8;
-    --warm-chart-4: #f7b57d;
-    --warm-chart-5: #8fc1db;
-    --warm-chart-6: #d4b8e0;
-    --warm-chart-grid: rgba(255, 251, 247, 0.06);
-    --warm-chart-text: #b8b2ad;
-
-    // Grade ramp — on dark, seniority reads as increasing brightness
-    --warm-grade-trainee: #6e4034;
-    --warm-grade-junior: #a85f49;
-    --warm-grade-middle: #cf6f54;
-    --warm-grade-senior: #e8937b;
-    --warm-grade-lead: #f3b39d;
-    --warm-grade-unknown: #8a8078;
-
-    // Text on each ramp step (dark steps -> white, light steps -> ink)
-    --warm-grade-trainee-on: #ffffff;
-    --warm-grade-junior-on: #ffffff;
-    --warm-grade-middle-on: #2a2523;
-    --warm-grade-senior-on: #2a2523;
-    --warm-grade-lead-on: #2a2523;
-    --warm-grade-unknown-on: #ffffff;
-
-    // Code/monospace
-    --warm-code-bg: #2a2523;
-    --warm-code-text: #e8e4e1;
-    --warm-code-border: rgba(255, 251, 247, 0.08);
-
-    // Table
-    --warm-table-stripe: rgba(255, 251, 247, 0.03);
-    --warm-table-hover: rgba(255, 251, 247, 0.06);
-    --warm-table-border: rgba(255, 251, 247, 0.08);
-
-    // Scrollbar
-    --warm-scrollbar-track: #231f1d;
-    --warm-scrollbar-thumb: rgba(255, 251, 247, 0.15);
-    --warm-scrollbar-thumb-hover: rgba(255, 251, 247, 0.25);
-
-    // Button/badge text on accent backgrounds
-    --warm-btn-contrast-text: #ffffff;
-
-    // Spinner
-    --warm-spinner-track: rgba(255, 251, 247, 0.15);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════════
-// DARK MODE - Manual Override
-// Activates when user explicitly selects dark mode via toggle
-// Takes precedence over system preference
-// ═══════════════════════════════════════════════════════════════════════════════
-
-:root[data-theme="dark"] {
-  // Backgrounds
-  --warm-bg-primary: #1a1816;
-  --warm-bg-secondary: #231f1d;
-  --warm-bg-tertiary: #2a2523;
-  --warm-bg-accent: #332d2a;
-  --warm-bg-elevated: #3a3331;
-  --warm-bg-inverse: #f5f2f0;
-
-  // Text
-  --warm-text-primary: #e8e4e1;
-  --warm-text-secondary: #b8b2ad;
-  --warm-text-muted: #8a8480;
-  --warm-text-heading: #f5f2f0;
-  --warm-text-inverse: #1a1816;
-
-  // Accents
-  --warm-accent-primary: #e8937b;
-  --warm-accent-primary-hover: #f0a892;
-  --warm-accent-secondary: #95c4ad;
-  --warm-accent-secondary-hover: #a8d4be;
-  --warm-accent-tertiary: #f5d9a8;
-  --warm-accent-soft: #f7b57d;
-
-  // Semantic
-  --warm-danger: #e57373;
-  --warm-danger-bg: #382426;
-  --warm-warning: #f5bc4c;
-  --warm-warning-bg: #3b311e;
-  --warm-success: #95c4ad;
-  --warm-success-bg: #2c322d;
-  --warm-info: #8fc1db;
-  --warm-info-bg: #3e4c53;
-  --warm-warning-text: #f5d28a;
-  --warm-success-text: #b0dbc4;
-  --warm-info-text: #b8ddef;
-  --warm-secondary: #4a4545;
-  --warm-secondary-hover: #5a5555;
-
-  // Borders
-  --warm-border-color: rgba(255, 251, 247, 0.08);
-  --warm-border-strong: rgba(255, 251, 247, 0.15);
-  --warm-border-focus: rgba(232, 147, 123, 0.5);
-  --warm-divider: rgba(255, 251, 247, 0.06);
-
-  // Shadows
-  --warm-shadow-color: rgba(0, 0, 0, 0.25);
-  --warm-shadow-color-medium: rgba(0, 0, 0, 0.35);
-  --warm-shadow-color-strong: rgba(0, 0, 0, 0.45);
-
-  // Components
-  --warm-input-bg: #2a2523;
-  --warm-input-border: rgba(255, 251, 247, 0.15);
-  --warm-input-focus-border: #e8937b;
-  --warm-input-focus-ring: rgba(232, 147, 123, 0.25);
-
-  --warm-card-bg: #2a2523;
-  --warm-card-border: rgba(255, 251, 247, 0.06);
-
-  --warm-modal-overlay: rgba(0, 0, 0, 0.7);
-  --warm-modal-bg: #2a2523;
-
-  --warm-navbar-bg: #1a1816;
-  --warm-navbar-border: rgba(255, 251, 247, 0.08);
-
-  --warm-footer-bg: #131211;
-  --warm-footer-text: #e8e4e1;
-  --warm-footer-muted: #8a8480;
-
-  // Charts
-  --warm-chart-1: #e8937b;
-  --warm-chart-2: #95c4ad;
-  --warm-chart-3: #f5d9a8;
-  --warm-chart-4: #f7b57d;
-  --warm-chart-5: #8fc1db;
-  --warm-chart-6: #d4b8e0;
-  --warm-chart-grid: rgba(255, 251, 247, 0.06);
-  --warm-chart-text: #b8b2ad;
-
-  // Grade ramp — on dark, seniority reads as increasing brightness
-  --warm-grade-trainee: #6e4034;
-  --warm-grade-junior: #a85f49;
-  --warm-grade-middle: #cf6f54;
-  --warm-grade-senior: #e8937b;
-  --warm-grade-lead: #f3b39d;
-  --warm-grade-unknown: #8a8078;
-
-  // Text on each ramp step (dark steps -> white, light steps -> ink)
-  --warm-grade-trainee-on: #ffffff;
-  --warm-grade-junior-on: #ffffff;
-  --warm-grade-middle-on: #2a2523;
-  --warm-grade-senior-on: #2a2523;
-  --warm-grade-lead-on: #2a2523;
-  --warm-grade-unknown-on: #ffffff;
-
-  // Code
-  --warm-code-bg: #2a2523;
-  --warm-code-text: #e8e4e1;
-  --warm-code-border: rgba(255, 251, 247, 0.08);
-
-  // Table
-  --warm-table-stripe: rgba(255, 251, 247, 0.03);
-  --warm-table-hover: rgba(255, 251, 247, 0.06);
-  --warm-table-border: rgba(255, 251, 247, 0.08);
-
-  // Scrollbar
-  --warm-scrollbar-track: #231f1d;
-  --warm-scrollbar-thumb: rgba(255, 251, 247, 0.15);
-  --warm-scrollbar-thumb-hover: rgba(255, 251, 247, 0.25);
 
   // Button/badge text on accent backgrounds
   --warm-btn-contrast-text: #ffffff;
 
   // Spinner
-  --warm-spinner-track: rgba(255, 251, 247, 0.15);
+  --warm-spinner-track: rgba(61, 45, 35, 0.15);
+
+  // Easing curves — exponential ease-out for confident, non-bouncy motion
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────────
@@ -404,9 +150,7 @@ $font-body:
   sans-serif;
 $font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
 
-// Expose the font stacks as CSS custom properties so component stylesheets can
-// reference them via var(--warm-font-*). Fonts don't vary by theme, so one
-// :root block (not duplicated in the dark-mode blocks) is enough.
+// CSS custom properties expose the font stacks to component stylesheets.
 :root {
   --warm-font-heading: #{$font-heading};
   --warm-font-body: #{$font-body};
@@ -461,19 +205,16 @@ $shadow-xl:
 // Base styles that apply to the entire application
 // ─────────────────────────────────────────────────────────────────────────────────
 
-// Smooth theme transitions
 *,
 *::before,
 *::after {
-  transition: var(--theme-transition);
-}
-
-// Disable transitions on page load to prevent flash
-.no-transitions,
-.no-transitions *,
-.no-transitions *::before,
-.no-transitions *::after {
-  transition: none !important;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease;
 }
 
 // Custom scrollbar styling
@@ -512,15 +253,4 @@ $shadow-xl:
 ::selection {
   background-color: var(--warm-accent-primary);
   color: white;
-}
-
-// Dark mode image adjustment
-[data-theme="dark"] img:not(.no-dim):not(.logo-image) {
-  filter: brightness(0.92);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) img:not(.no-dim):not(.logo-image) {
-    filter: brightness(0.92);
-  }
 }

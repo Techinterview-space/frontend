@@ -25,12 +25,12 @@ Warm, friendly, approachable, and trustworthy — independent rather than corpor
 
 ## Design Principles
 
-- **Comfort for long sessions.** Warm, low-glare surfaces and generous reading measure; the data is meant to be studied, not glanced at.
+- **Comfort for long sessions.** Low-glare surfaces and generous reading measure help people study the data.
 - **Trust the numbers.** Data, stats, and ratings read clearly and precisely — legibility and honest hierarchy over decoration.
 - **Personality without losing credibility.** Warmth and the mascot add character, but never at the expense of looking like a serious reference.
-- **One language, every screen.** Consistent component vocabulary and spacing across marketing and app surfaces, light and dark.
-- **Accessible by default.** WCAG AA contrast, full dark mode, and reduced-motion support are baseline, not afterthoughts.
+- **One language, every screen.** Use consistent components and spacing across marketing and app surfaces.
+- **Accessible by default.** Meet WCAG AA contrast and honor reduced-motion preferences.
 
 ## Accessibility & Inclusion
 
-Target WCAG 2.1 AA. Full light/dark theming with system-preference detection and a manual toggle. Honor `prefers-reduced-motion`. Primary UI language is Russian; keep layouts tolerant of longer Cyrillic strings. Maintain ≥4.5:1 for body text and ≥3:1 for large text against the warm paper backgrounds.
+Target WCAG 2.1 AA. The site uses a single light palette. Honor `prefers-reduced-motion`. Russian is the primary UI language, so layouts should accommodate longer Cyrillic strings. Maintain ≥4.5:1 for body text and ≥3:1 for large text.

@@ -1,13 +1,7 @@
 import { Chart } from "chart.js/auto";
 
-// Brand charting system for the salaries visualizations.
-//
-// Source of truth is the warm-theme CSS custom properties (--warm-chart-*,
-// --warm-grade-*, --warm-chart-text/grid), which already carry light and dark
-// values. We read the *resolved* values at chart-build time so charts pick up
-// the active theme; the literals below are the SSR / pre-paint fallback and
-// must mirror the light-mode tokens. Colors are chosen by the role the data
-// plays (comparison pair / sequential grades / categorical), never at random.
+// The fallback colors must match the CSS theme so charts rendered before
+// styles are available use the same palette.
 
 const FONT_FAMILY =
   '"Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
@@ -140,9 +134,6 @@ export const ChartTheme = {
 
   withAlpha,
 
-  // Set Chart.js global defaults once per build so every chart shares the warm
-  // typography, axis, and tooltip treatment. Re-read each call so a chart built
-  // after a theme toggle uses the right colors.
   applyDefaults(): void {
     const { text, grid } = this.axis();
     Chart.defaults.font.family = FONT_FAMILY;
