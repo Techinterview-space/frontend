@@ -1,0 +1,31 @@
+@let metrics = usage();
+<dl class="row mb-0">
+  <dt class="col-sm-7">Входные токены</dt>
+  <dd class="col-sm-5">{{ (metrics.inputTokens | number) ?? "Нет данных" }}</dd>
+  @if (metrics.cachedInputTokens !== null) {
+    <dt class="col-sm-7">Чтение из кэша</dt>
+    <dd class="col-sm-5">{{ metrics.cachedInputTokens | number }}</dd>
+  }
+  @if (metrics.cacheWriteInputTokens !== null) {
+    <dt class="col-sm-7">Запись в кэш</dt>
+    <dd class="col-sm-5">{{ metrics.cacheWriteInputTokens | number }}</dd>
+  }
+  <dt class="col-sm-7">Выходные токены</dt>
+  <dd class="col-sm-5">
+    {{ (metrics.outputTokens | number) ?? "Нет данных" }}
+  </dd>
+  @if (metrics.reasoningTokens !== null) {
+    <dt class="col-sm-7">Токены рассуждения</dt>
+    <dd class="col-sm-5">{{ metrics.reasoningTokens | number }}</dd>
+  }
+  <dt class="col-sm-7">Всего токенов</dt>
+  <dd class="col-sm-5">{{ (metrics.totalTokens | number) ?? "Нет данных" }}</dd>
+  <dt class="col-sm-7">Оценка стоимости</dt>
+  <dd class="col-sm-5">
+    @if (metrics.estimatedCostUsd !== null) {
+      {{ metrics.estimatedCostUsd | number: "1.2-10" }} USD
+    } @else {
+      Нет данных
+    }
+  </dd>
+</dl>

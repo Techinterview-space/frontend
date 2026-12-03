@@ -42,6 +42,11 @@ import { HistoricalDataTemplatesComponent } from "./components/salaries/historic
 import { SalariesHistoricalDataTemplatesService } from "@services/salaries-historical-data-templates.service";
 import { AdminEmailService } from "@services/admin-email.service";
 import { SendEmailPageComponent } from "./components/tools/send-email-page/send-email-page.component";
+import { AiTestComponent } from "./components/tools/ai-test/ai-test.component";
+import { ExternalRequestsComponent } from "./components/tools/external-requests/external-requests.component";
+import { ExternalRequestDetailComponent } from "./components/tools/external-requests/external-request-detail.component";
+import { IntegrationUsageComponent } from "./components/tools/integration-usage.component";
+import { AdminIntegrationsService } from "./services/admin-integrations.service";
 import { M2mClientsListComponent } from "./components/m2m-clients/m2m-clients-list.component";
 import { M2mClientCreateComponent } from "./components/m2m-clients/m2m-client-create.component";
 import { M2mClientDetailComponent } from "./components/m2m-clients/m2m-client-detail.component";
@@ -53,6 +58,7 @@ import { ChannelStatsAdminService } from "@services/channel-stats-admin.service"
 import { VacanciesAdminPageComponent } from "./components/vacancies/vacancies-admin-page/vacancies-admin-page.component";
 
 const adminServices = [
+  AdminIntegrationsService,
   AdminDashboardService,
   GitHubAdminService,
   OpenAiPromptsService,
@@ -97,6 +103,10 @@ const adminServices = [
     TelegramBotConfigurationsComponent,
     HistoricalDataTemplatesComponent,
     SendEmailPageComponent,
+    AiTestComponent,
+    ExternalRequestsComponent,
+    ExternalRequestDetailComponent,
+    IntegrationUsageComponent,
     M2mClientsListComponent,
     M2mClientCreateComponent,
     M2mClientDetailComponent,

@@ -99,6 +99,7 @@ When you add a new top-level service, append it to `applicationServices` so it i
 
 - Root routes: `src/app/app-routing.module.ts` lazy-loads each feature module under its top-level path. The fallback is `redirectTo: 'not-found'`. When `environment.isUnderMaintenance === true`, the routes table degrades to a single `/maintenance` page.
 - Each feature module contributes a `*-routing.module.ts` that wires its leaf components.
+- `AdminModule` provides `AdminIntegrationsService` for the external request journal and AI diagnostics. The service uses the shared `ApiService` for authenticated backend requests.
 - `scrollPositionRestoration: 'enabled'` is set at the root.
 
 ## Guards

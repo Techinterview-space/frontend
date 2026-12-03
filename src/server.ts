@@ -4,6 +4,7 @@ import {
   isMainModule,
   writeResponseToNodeResponse,
 } from "@angular/ssr/node";
+import { environment } from "@environments/environment";
 import compression from "compression";
 import express from "express";
 import { join } from "node:path";
@@ -20,6 +21,7 @@ import {
 } from "./server/well-known";
 
 const browserDistFolder = join(import.meta.dirname, "../browser");
+const apiOrigin = new URL(environment.resourceApiURI).origin;
 
 const app = express();
 const angularApp = new AngularNodeAppEngine({
@@ -77,7 +79,7 @@ app.use((req, res, next) => {
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net",
       "img-src 'self' data: https://techinterview.fra1.cdn.digitaloceanspaces.com https://via.placeholder.com https://*.googleusercontent.com https://www.google-analytics.com https://*.googletagmanager.com",
       "font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net",
-      "connect-src 'self' https://api.techinterview.space https://www.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com",
+      `connect-src 'self' ${apiOrigin} https://www.google-analytics.com https://*.googletagmanager.com https://*.analytics.google.com`,
       "frame-ancestors 'self'",
     ].join("; "),
   );

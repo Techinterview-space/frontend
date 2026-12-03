@@ -13,6 +13,8 @@ The single most important external dependency. Configured by `environment.resour
 | `development` (default `npm start`) | `https://api.techinterview.space` — **production**, by design or by accident; treat as production. |
 | `local` (`npm run start:local`) | `https://localhost:5001` |
 
+The SSR Content Security Policy allows the API origin from the active build configuration in `connect-src`.
+
 Endpoints used by the frontend follow the convention `/api/<area>/<action>`. Examples grounded in source:
 
 - `/api/account/me`, `/api/account/my-salaries`, `/api/account/check-totp`, `/api/account/unsubscribe-me/:token` — `AuthorizationService`.

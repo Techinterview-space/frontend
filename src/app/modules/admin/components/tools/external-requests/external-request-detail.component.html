@@ -1,0 +1,140 @@
+<app-page-header>Внешний запрос</app-page-header>
+
+<div class="container my-4">
+  <a
+    routerLink="/admin/tools/external-requests"
+    class="btn btn-outline-secondary btn-sm mb-3"
+  >
+    К журналу
+  </a>
+
+  @if (requestError(); as error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+  }
+  @if (isLoading()) {
+    <p role="status" class="text-body-secondary">Загрузка записи…</p>
+  }
+
+  @if (detail(); as request) {
+    <div class="row g-4 mb-4">
+      <div
+        [class]="
+          request.requestedModel ||
+          request.responseModel ||
+          request.totalTokens !== null
+            ? 'col-xl-7'
+            : 'col-12'
+        "
+      >
+        <section class="card" aria-labelledby="request-overview">
+          <div class="card-body">
+            <h2 class="h5" id="request-overview">
+              {{ request.method }} {{ request.service }}
+            </h2>
+            <pre class="integration-text mb-3">{{ request.url }}</pre>
+            <dl class="row mb-0">
+              <dt class="col-sm-4">Результат</dt>
+              <dd class="col-sm-8">
+                {{
+                  request.outcome === "response" && request.statusCode !== null
+                    ? "HTTP " + request.statusCode
+                    : outcomeLabels[request.outcome]
+                }}
+              </dd>
+              <dt class="col-sm-4">Начало</dt>
+              <dd class="col-sm-8">
+                {{ request.startedAtUtc | date: "dd.MM.yyyy HH:mm:ss" }}
+              </dd>
+              <dt class="col-sm-4">Длительность</dt>
+              <dd class="col-sm-8">
+                {{
+                  request.durationMs !== null
+                    ? (request.durationMs | number) + " мс"
+                    : "—"
+                }}
+              </dd>
+              <dt class="col-sm-4">Хранится до</dt>
+              <dd class="col-sm-8">
+                {{ request.expiresAtUtc | date: "dd.MM.yyyy HH:mm:ss" }}
+              </dd>
+              @if (request.correlationId) {
+                <dt class="col-sm-4">ID корреляции</dt>
+                <dd class="col-sm-8 integration-id">
+                  {{ request.correlationId }}
+                </dd>
+              }
+              @if (request.providerRequestId) {
+                <dt class="col-sm-4">ID у провайдера</dt>
+                <dd class="col-sm-8 integration-id">
+                  {{ request.providerRequestId }}
+                </dd>
+              }
+            </dl>
+            @if (request.error) {
+              <p class="text-danger integration-id mt-2 mb-0">
+                {{ request.error }}
+              </p>
+            }
+          </div>
+        </section>
+      </div>
+      @if (
+        request.requestedModel ||
+        request.responseModel ||
+        request.totalTokens !== null
+      ) {
+        <section class="col-xl-5" aria-labelledby="request-usage">
+          <div class="card">
+            <div class="card-body">
+              <h2 class="h5" id="request-usage">Расход ИИ</h2>
+              <dl class="row mb-0">
+                @if (request.requestedModel) {
+                  <dt class="col-sm-7">Модель в запросе</dt>
+                  <dd class="col-sm-5 integration-id">
+                    {{ request.requestedModel }}
+                  </dd>
+                }
+                @if (request.responseModel) {
+                  <dt class="col-sm-7">Модель в ответе</dt>
+                  <dd class="col-sm-5 integration-id">
+                    {{ request.responseModel }}
+                  </dd>
+                }
+                @if (request.priceVersion) {
+                  <dt class="col-sm-7">Версия тарифа</dt>
+                  <dd class="col-sm-5 integration-id">
+                    {{ request.priceVersion }}
+                  </dd>
+                }
+              </dl>
+              <app-integration-usage [usage]="request"></app-integration-usage>
+            </div>
+          </div>
+        </section>
+      }
+    </div>
+
+    <section class="mb-4" aria-labelledby="request-body-title">
+      <h2 class="h5" id="request-body-title">Тело запроса</h2>
+      @if (request.requestBodyTruncated) {
+        <p class="text-body-secondary">Сохранён фрагмент тела запроса.</p>
+      }
+      @if (request.requestBody !== null) {
+        <pre class="integration-text">{{ request.requestBody }}</pre>
+      } @else {
+        <p class="text-body-secondary">Тело запроса отсутствует.</p>
+      }
+    </section>
+    <section aria-labelledby="response-body-title">
+      <h2 class="h5" id="response-body-title">Тело ответа</h2>
+      @if (request.responseBodyTruncated) {
+        <p class="text-body-secondary">Сохранён фрагмент тела ответа.</p>
+      }
+      @if (request.responseBody !== null) {
+        <pre class="integration-text">{{ request.responseBody }}</pre>
+      } @else {
+        <p class="text-body-secondary">Тело ответа отсутствует.</p>
+      }
+    </section>
+  }
+</div>

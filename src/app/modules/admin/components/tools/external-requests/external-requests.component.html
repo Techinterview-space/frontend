@@ -1,0 +1,202 @@
+<app-page-header>Внешние запросы</app-page-header>
+
+<div class="container my-4">
+  <form [formGroup]="filters" (ngSubmit)="applyFilters()" class="card mb-4">
+    <div class="card-body">
+      <div class="row g-3 align-items-end">
+        <div class="col-sm-6 col-lg">
+          <label for="journal-service" class="form-label">Сервис</label>
+          <input
+            id="journal-service"
+            type="search"
+            class="form-control"
+            formControlName="service"
+            maxlength="128"
+          />
+        </div>
+        <div class="col-sm-6 col-lg">
+          <label for="journal-status" class="form-label">Результат</label>
+          <select
+            id="journal-status"
+            class="form-select"
+            formControlName="outcome"
+          >
+            <option value="">Все</option>
+            @for (item of outcomeLabels | keyvalue; track item.key) {
+              <option [value]="item.key">{{ item.value }}</option>
+            }
+          </select>
+        </div>
+        <div class="col-sm-6 col-lg">
+          <label for="journal-model" class="form-label">Модель</label>
+          <input
+            id="journal-model"
+            type="search"
+            class="form-control"
+            formControlName="model"
+            maxlength="256"
+          />
+        </div>
+        <div class="col-6 col-lg">
+          <label for="journal-from" class="form-label">С даты</label>
+          <input
+            id="journal-from"
+            type="date"
+            class="form-control"
+            formControlName="from"
+          />
+        </div>
+        <div class="col-6 col-lg">
+          <label for="journal-to" class="form-label">По дату</label>
+          <input
+            id="journal-to"
+            type="date"
+            class="form-control"
+            formControlName="to"
+          />
+        </div>
+        <div class="col-sm-auto">
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="isLoading()"
+          >
+            Применить
+          </button>
+        </div>
+      </div>
+      @if (filterError(); as error) {
+        <p class="text-danger mb-0 mt-3" role="alert">{{ error }}</p>
+      }
+    </div>
+  </form>
+
+  @if (requestError()) {
+    <div class="alert alert-danger" role="alert">
+      Не удалось загрузить журнал. Попробуйте применить фильтры ещё раз.
+    </div>
+  }
+
+  @if (isLoading()) {
+    <p role="status" class="text-body-secondary">Загрузка запросов…</p>
+  } @else if (!requestError()) {
+    @if (result(); as results) {
+      <div
+        class="d-flex flex-wrap gap-3 align-items-baseline mb-3"
+        aria-live="polite"
+      >
+        <span
+          ><strong>{{ results.totalCount | number }}</strong> запросов</span
+        >
+        <span
+          >Оценка затрат:
+          <strong
+            >{{ results.estimatedCostUsd | number: "1.2-10" }} USD</strong
+          ></span
+        >
+        @if (results.usageWithoutCostCount > 0) {
+          <span class="text-body-secondary"
+            >Без оценки: {{ results.usageWithoutCostCount | number }}</span
+          >
+        }
+      </div>
+
+      @if (results.items.length === 0) {
+        <p class="text-body-secondary">
+          Запросы не найдены. Попробуйте изменить фильтры.
+        </p>
+      } @else {
+        <div class="table-responsive journal-table card mb-3">
+          <table class="table table-hover align-middle mb-0">
+            <caption class="visually-hidden">
+              Журнал запросов к внешним сервисам
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Время</th>
+                <th scope="col">Запрос</th>
+                <th scope="col">Результат</th>
+                <th scope="col">Длительность</th>
+                <th scope="col">Модель</th>
+                <th scope="col" class="text-end">Токены</th>
+                <th scope="col" class="text-end">Оценка, USD</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (request of results.items; track request.id) {
+                <tr>
+                  <td class="text-nowrap">
+                    {{ request.startedAtUtc | date: "dd.MM.yyyy HH:mm:ss" }}
+                  </td>
+                  <td>
+                    <a
+                      [routerLink]="[
+                        '/admin/tools/external-requests',
+                        request.id,
+                      ]"
+                    >
+                      {{ request.method }} {{ request.service }}
+                      <span class="visually-hidden">{{
+                        request.startedAtUtc | date: "dd.MM.yyyy HH:mm:ss"
+                      }}</span>
+                    </a>
+                    <div
+                      class="text-body-secondary small journal-url"
+                      [title]="request.url"
+                    >
+                      {{ request.url }}
+                    </div>
+                  </td>
+                  <td>
+                    {{ request.statusCode ?? outcomeLabels[request.outcome] }}
+                  </td>
+                  <td class="text-nowrap">
+                    @if (request.durationMs !== null) {
+                      {{ request.durationMs | number }} мс
+                    } @else {
+                      —
+                    }
+                  </td>
+                  <td class="journal-model">
+                    {{ request.responseModel ?? request.requestedModel ?? "—" }}
+                  </td>
+                  <td class="text-end">
+                    {{ (request.totalTokens | number) ?? "—" }}
+                  </td>
+                  <td class="text-end text-nowrap">
+                    {{ (request.estimatedCostUsd | number: "1.2-10") ?? "—" }}
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      @if (page() > 1 || results.totalCount > pageSize) {
+        <nav
+          class="d-flex gap-2 align-items-center justify-content-end"
+          aria-label="Страницы журнала"
+        >
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            [disabled]="page() === 1"
+            (click)="changePage(page() - 1)"
+          >
+            Назад
+          </button>
+          <span aria-current="page">Страница {{ page() }}</span>
+          <button
+            type="button"
+            class="btn btn-outline-secondary btn-sm"
+            [disabled]="page() * pageSize >= results.totalCount"
+            (click)="changePage(page() + 1)"
+          >
+            Далее
+          </button>
+        </nav>
+      }
+    }
+  }
+</div>
