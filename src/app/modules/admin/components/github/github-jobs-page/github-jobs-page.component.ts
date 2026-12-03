@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 import { GitHubAdminService } from "@services/github-admin.service";
@@ -8,6 +13,7 @@ import { DialogMessage } from "@shared/components/dialogs/models/dialog-message"
 
 @Component({
   templateUrl: "./github-jobs-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GitHubJobsPageComponent implements OnInit, OnDestroy {

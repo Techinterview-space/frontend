@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   GlobalFiltersFormGroup,
   SalaryChartGlobalFiltersData,
@@ -15,6 +22,7 @@ import { AlertService } from "@shared/components/alert/services/alert.service";
   selector: "app-salary-chart-global-filters",
   templateUrl: "./salary-chart-global-filters.component.html",
   styleUrl: "./salary-chart-global-filters.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalaryChartGlobalFiltersComponent implements OnInit {

@@ -1,4 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { SpinnerService } from "@shared/services/spinners/spinner-service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 
@@ -6,6 +12,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
   selector: "app-spinner",
   templateUrl: "./app-spinner.component.html",
   styleUrls: ["./app-spinner.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppSpinnerComponent implements OnInit, OnDestroy {

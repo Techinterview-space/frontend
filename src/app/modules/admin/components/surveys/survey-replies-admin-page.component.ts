@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 import { defaultPageParams } from "@models/page-params";
@@ -11,6 +16,7 @@ import {
 @Component({
   templateUrl: "./survey-replies-admin-page.component.html",
   styleUrls: ["./survey-replies-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SurveyRepliesAdminPageComponent implements OnInit, OnDestroy {

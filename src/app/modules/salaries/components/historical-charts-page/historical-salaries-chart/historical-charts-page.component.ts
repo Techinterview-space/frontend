@@ -1,4 +1,10 @@
-import { Component, Input, AfterViewInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  Input,
+  AfterViewInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { HistoricalDataByTemplate } from "@services/historical-charts.service";
 import { HistoricalSalariesChartObject } from "./historical-salaries-chart-object";
 
@@ -6,6 +12,7 @@ import { HistoricalSalariesChartObject } from "./historical-salaries-chart-objec
   selector: "app-historical-salaries-chart",
   templateUrl: "./historical-salaries-chart.component.html",
   styleUrls: ["./historical-salaries-chart.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class HistoricalSalariesChartComponent

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { TitleService } from "@services/title.service";
@@ -18,6 +23,7 @@ import { CompanyReviewsTelegramSubscriptionsService } from "@services/company-re
 @Component({
   templateUrl: "./reviews-stat-subscriptions.component.html",
   styleUrls: ["./reviews-stat-subscriptions.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CompanyReviewsStatSubscriptionsComponent

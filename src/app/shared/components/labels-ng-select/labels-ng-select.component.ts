@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Label } from "@models/user-label.model";
 import { RandomHexColor } from "@shared/value-objects/random-hex-color";
 
@@ -6,6 +12,7 @@ import { RandomHexColor } from "@shared/value-objects/random-hex-color";
   selector: "app-labels-ng-select",
   templateUrl: "./labels-ng-select.component.html",
   styleUrls: ["./labels-ng-select.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LabelsNgSelectComponent {

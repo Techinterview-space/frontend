@@ -5,6 +5,7 @@ import {
   Output,
   OnInit,
   AfterViewInit,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import {
   CitiesDoughnutChartDataObject,
@@ -37,6 +38,7 @@ class TableRow {
   selector: "app-cities-doughnut-chart",
   templateUrl: "./cities-doughnut-chart.component.html",
   styleUrl: "./cities-doughnut-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CitiesDoughnutChartComponent implements OnInit, AfterViewInit {

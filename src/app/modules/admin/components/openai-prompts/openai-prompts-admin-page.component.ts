@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { OpenAiPrompt } from "@models/openai-prompt.model";
 import { OpenAiPromptsService } from "@services/openai-prompts.service";
 import { TitleService } from "@services/title.service";
@@ -13,6 +18,7 @@ import { OpenAiPromptTableRecord } from "./openai-prompt-table-record";
   selector: "app-openai-prompts-admin-page",
   templateUrl: "./openai-prompts-admin-page.component.html",
   styleUrls: ["./openai-prompts-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class OpenAiPromptsAdminPageComponent implements OnInit, OnDestroy {

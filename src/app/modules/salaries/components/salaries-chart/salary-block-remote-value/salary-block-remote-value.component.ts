@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { SalariesChart } from "../salaries-chart";
 import { FormatAsMoneyPipe } from "@shared/directives/format-as-money.pipe";
 
@@ -6,6 +6,7 @@ import { FormatAsMoneyPipe } from "@shared/directives/format-as-money.pipe";
   selector: "app-salary-block-remote-value",
   templateUrl: "./salary-block-remote-value.component.html",
   styleUrl: "./salary-block-remote-value.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalaryBlockRemoteValueComponent {

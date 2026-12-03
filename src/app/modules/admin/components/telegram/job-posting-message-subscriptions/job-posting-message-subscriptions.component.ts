@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { TitleService } from "@services/title.service";
@@ -21,6 +26,7 @@ import { SelectItem } from "@shared/select-boxes/select-item";
 @Component({
   templateUrl: "./job-posting-message-subscriptions.component.html",
   styleUrls: ["./job-posting-message-subscriptions.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class JobPostingMessageSubscriptionsComponent

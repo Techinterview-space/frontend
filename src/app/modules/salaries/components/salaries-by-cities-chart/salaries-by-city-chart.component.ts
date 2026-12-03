@@ -1,4 +1,9 @@
-import { Component, Input, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { SalariesChart } from "../salaries-chart/salaries-chart";
 import { SalariesByCityChart } from "@services/user-salaries.service";
 import { SalariesByCityChartObject } from "./salaries-by-city-chart-object";
@@ -7,6 +12,7 @@ import { SalariesByCityChartObject } from "./salaries-by-city-chart-object";
   selector: "app-salaries-by-city-chart",
   templateUrl: "./salaries-by-city-chart.component.html",
   styleUrl: "./salaries-by-city-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesByCityChartComponent implements AfterViewInit {

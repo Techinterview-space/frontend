@@ -6,12 +6,14 @@ See [Documentation](#documentation) below for the full doc index. Also: [Changel
 
 ## Tech stack
 
-- Angular 20
+- Angular 22
 - Angular SSR (Server-Side Rendering)
 - Express.js (SSR server)
 - Docker
 
 ## How to run locally
+
+Use Node.js 24.15.0 or later in the Node.js 24 line, which CI and Docker also use.
 
 ### Development (SPA mode)
 

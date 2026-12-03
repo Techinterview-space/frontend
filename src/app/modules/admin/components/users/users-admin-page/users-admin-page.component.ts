@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { ApplicationUser } from "@models/application-user";
 import { UserRoleEnum } from "@models/enums";
@@ -16,6 +21,7 @@ import { UserRolesEditForm } from "./user-roles-edit-form";
 
 @Component({
   templateUrl: "./users-admin-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UsersAdminPageComponent implements OnInit, OnDestroy {

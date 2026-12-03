@@ -1,4 +1,11 @@
-import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from "@angular/core";
+import {
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { isPlatformBrowser } from "@angular/common";
 import { Router, ActivatedRoute } from "@angular/router";
 import { TitleService } from "@services/title.service";
@@ -10,6 +17,7 @@ import { AuthService } from "@shared/services/auth/auth.service";
   selector: "app-login-page",
   templateUrl: "./login-page.component.html",
   styleUrls: ["./login-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LoginPageComponent implements OnInit, OnDestroy {

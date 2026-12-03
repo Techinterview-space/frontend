@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { TitleService } from "@services/title.service";
@@ -12,6 +17,7 @@ import { TelegramUserSettingsEditForm } from "./settings-edit-form";
 
 @Component({
   templateUrl: "./telegram-user-settings.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class TelegramUserSettingsComponent implements OnInit, OnDestroy {

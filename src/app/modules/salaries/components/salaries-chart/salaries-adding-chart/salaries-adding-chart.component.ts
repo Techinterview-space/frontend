@@ -1,4 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   SalariesAddingTrendChart,
   UserSalariesService,
@@ -11,6 +17,7 @@ import { SalaryChartGlobalFiltersData } from "../../shared/global-filters-form-g
   selector: "app-salaries-adding-chart",
   templateUrl: "./salaries-adding-chart.component.html",
   styleUrl: "./salaries-adding-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesAddingChartComponent implements OnInit, OnDestroy {

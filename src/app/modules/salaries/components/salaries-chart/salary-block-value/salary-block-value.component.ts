@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { SalariesChart } from "../salaries-chart";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 import { FormatAsMoneyPipe } from "@shared/directives/format-as-money.pipe";
@@ -7,6 +13,7 @@ import { FormatAsMoneyPipe } from "@shared/directives/format-as-money.pipe";
   selector: "app-salary-block-value",
   templateUrl: "./salary-block-value.component.html",
   styleUrl: "./salary-block-value.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalaryBlockValueComponent implements OnInit, OnDestroy {

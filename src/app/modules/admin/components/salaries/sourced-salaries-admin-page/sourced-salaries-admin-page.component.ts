@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { UserSalaryAdminDto } from "@models/salaries/salary.model";
@@ -15,6 +20,7 @@ import { LabelEntityDto } from "@services/label-entity.model";
 
 @Component({
   templateUrl: "./sourced-salaries-admin-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SourcedSalariesAdminPageComponent implements OnInit, OnDestroy {

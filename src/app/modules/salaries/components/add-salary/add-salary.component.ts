@@ -4,6 +4,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { UserSalariesService } from "@services/user-salaries.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
@@ -27,6 +28,7 @@ import { CookieService } from "ngx-cookie-service";
 @Component({
   templateUrl: "./add-salary.component.html",
   styleUrl: "./add-salary.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddSalaryComponent implements OnInit, OnDestroy {

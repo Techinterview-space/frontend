@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { ApplicationUserExtended } from "@models/extended";
 import { TitleService } from "@services/title.service";
@@ -19,6 +24,7 @@ interface ImageHint {
   selector: "app-interviews-home",
   templateUrl: "./interviews-home.component.html",
   styleUrls: ["./interviews-home.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InterviewsHomeComponent implements OnInit, OnDestroy {

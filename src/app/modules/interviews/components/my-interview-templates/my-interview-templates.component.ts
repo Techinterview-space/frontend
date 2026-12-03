@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { InterviewTemplate } from "@models/interview-models";
 import { InterviewTemplatesService } from "@services/interview-templates.service";
 import { TitleService } from "@services/title.service";
@@ -11,6 +16,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
   selector: "app-my-interview-templates",
   templateUrl: "./my-interview-templates.component.html",
   styleUrls: ["./my-interview-templates.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class MyInterviewTemplatesComponent implements OnInit, OnDestroy {

@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { CurrencyData, CurrencyType } from "@services/admin-tools.service";
 import { SelectItem } from "@shared/select-boxes/select-item";
 import { SalariesChart } from "../salaries-chart";
@@ -8,6 +15,7 @@ import { GoogleAnalyticsService } from "ngx-google-analytics";
   selector: "app-currency-select-box",
   templateUrl: "./currency-select-box.component.html",
   styleUrl: "./currency-select-box.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CurrencySelectBoxComponent implements OnInit {

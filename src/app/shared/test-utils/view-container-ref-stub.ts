@@ -1,41 +1,16 @@
 ﻿import {
-  ComponentFactory,
   ComponentRef,
   ElementRef,
   EmbeddedViewRef,
   Injector,
-  NgModuleRef,
   TemplateRef,
-  Type,
   ViewContainerRef,
   ViewRef,
 } from "@angular/core";
 
 export class ViewContainerRefStub extends ViewContainerRef {
-  createComponent<C>(
-    componentType: Type<C>,
-    options?: {
-      index?: number | undefined;
-      injector?: Injector | undefined;
-      ngModuleRef?: NgModuleRef<unknown> | undefined;
-      projectableNodes?: Node[][] | undefined;
-    },
-  ): ComponentRef<C> | any;
-  createComponent<C>(
-    componentFactory: ComponentFactory<C>,
-    index?: number,
-    injector?: Injector,
-    projectableNodes?: any[][],
-    ngModuleRef?: NgModuleRef<any>,
-  ): ComponentRef<C> | any;
-  createComponent<C>(
-    _componentFactory: any,
-    _index?: any,
-    _injector?: any,
-    _projectableNodes?: any,
-    _ngModuleRef?: any,
-  ): ComponentRef<C> | ComponentRef<C> | any {
-    return null;
+  createComponent<C>(): ComponentRef<C> {
+    return null as unknown as ComponentRef<C>;
   }
 
   element: ElementRef<any> | any;

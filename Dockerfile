@@ -1,4 +1,4 @@
-FROM node:24-alpine3.22 AS compile-image
+FROM node:24-alpine AS compile-image
 
 WORKDIR /app
 COPY package*.json ./
@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build-prod
 
 # Production image with Node.js for SSR
-FROM node:24-alpine3.22 AS production
+FROM node:24-alpine AS production
 
 WORKDIR /app
 

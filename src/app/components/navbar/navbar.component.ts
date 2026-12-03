@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from "@angular/router";
 import { UserRole } from "@models/enums";
 import { ApplicationUserExtended } from "@models/extended";
@@ -21,6 +21,7 @@ interface NavbarDropdown {
   selector: "app-navbar",
   templateUrl: "./navbar.component.html",
   styleUrls: ["./navbar.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class NavbarComponent implements OnInit {

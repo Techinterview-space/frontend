@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   MonitoredChannel,
   MonthlyStatsRunDto,
@@ -15,6 +20,7 @@ import { MonitoredChannelForm } from "./monitored-channel-form";
   selector: "app-channel-stats-admin-page",
   templateUrl: "./channel-stats-admin-page.component.html",
   styleUrls: ["./channel-stats-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ChannelStatsAdminPageComponent implements OnInit, OnDestroy {

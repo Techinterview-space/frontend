@@ -4,12 +4,14 @@ import {
   OnInit,
   SimpleChanges,
   OnChanges,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 
 @Component({
   selector: "app-form-progress-bar",
   templateUrl: "./form-progress-bar.component.html",
   styleUrl: "./form-progress-bar.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class FormProgressBarComponent implements OnInit, OnChanges {

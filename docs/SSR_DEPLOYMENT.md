@@ -83,7 +83,7 @@ The Dockerfile uses a multi-stage build:
    - Builds the production Angular app with SSR
 
 2. **Production Stage** (`production`):
-   - Lightweight Node.js Alpine image
+   - Node.js 24 Alpine image
    - Contains only production dependencies
    - Runs the Express.js SSR server
 
@@ -125,6 +125,10 @@ services:
 ## Dynamic Meta Tags
 
 ### How It Works
+
+Angular accepts the public hosts `techinterview.space` and `www.techinterview.space` and the local hosts `localhost` and `127.0.0.1` for SSR. The reverse proxy must overwrite `X-Forwarded-Host` and `X-Forwarded-Proto` when forwarding requests.
+
+The server bootstraps `AppServerModule` with Zone.js so SSR includes asynchronously loaded data from existing components.
 
 1. **Resolver** fetches data before component loads
 2. **MetaTagService** updates meta tags during SSR

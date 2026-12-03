@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { Company, CompanyReview } from "@models/companies.model";
 import { CompaniesService } from "@services/companies.service";
@@ -13,6 +18,7 @@ import { EditCompanyForm } from "../shared/edit-company-form";
 @Component({
   templateUrl: "./company-admin-page.component.html",
   styleUrls: ["./company-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CompanyAdminPageComponent implements OnInit, OnDestroy {

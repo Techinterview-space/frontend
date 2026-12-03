@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   AbsoluteLink,
   ClipboardCopier,
@@ -8,6 +15,7 @@ import {
   selector: "app-share-button",
   templateUrl: "./share-button.component.html",
   styleUrls: ["./share-button.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ShareButtonComponent implements OnInit {

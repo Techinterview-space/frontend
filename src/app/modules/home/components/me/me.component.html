@@ -3,7 +3,7 @@
     <div class="profile-avatar-wrapper">
       <img
         *ngIf="user?.pictureProfile"
-        [src]="user?.pictureProfile"
+        [src]="$safeNavigationMigration(user?.pictureProfile)"
         class="profile-avatar"
         alt="Profile picture"
       />

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
   PublicSurvey,
@@ -15,6 +20,7 @@ import { SurveyFormGroup } from "../survey-form-group";
 @Component({
   templateUrl: "./survey-edit-page.component.html",
   styleUrls: ["./survey-edit-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SurveyEditPageComponent implements OnInit, OnDestroy {

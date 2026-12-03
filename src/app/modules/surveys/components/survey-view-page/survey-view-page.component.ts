@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
   PublicSurvey,
@@ -17,6 +22,7 @@ import { CookieService } from "ngx-cookie-service";
 @Component({
   templateUrl: "./survey-view-page.component.html",
   styleUrls: ["./survey-view-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SurveyViewPageComponent implements OnInit, OnDestroy {

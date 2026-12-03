@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { AlertService } from "@shared/components/alert/services/alert.service";
 import { Alert } from "../models/alert.model";
 import { AlertType } from "../models/alert-type.model";
@@ -8,6 +13,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
   selector: "app-alert",
   templateUrl: "./alert.component.html",
   styleUrls: ["./alert.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AlertComponent implements OnInit, OnDestroy {

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { AuthService } from "@shared/services/auth/auth.service";
 import { Router, ActivatedRoute } from "@angular/router";
 import { CookieService } from "ngx-cookie-service";
@@ -7,6 +12,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 
 @Component({
   templateUrl: "./auth-callback.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AuthCallbackComponent implements OnInit, OnDestroy {

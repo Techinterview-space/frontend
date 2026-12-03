@@ -5,6 +5,7 @@ import {
   OnDestroy,
   Output,
   EventEmitter,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { SalariesChart } from "../salaries-chart";
 import { SurveyService } from "@services/salaries-survey.service";
@@ -21,6 +22,7 @@ export enum UsefulnessRatingComponentMode {
   selector: "app-usefulness-rating",
   templateUrl: "./usefulness-rating.component.html",
   styleUrl: "./usefulness-rating.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UsefulnessRatingComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from "@angular/core";
+import { Component, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { AlertService } from "@shared/components/alert/services/alert.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
@@ -8,6 +8,7 @@ import { AuthService } from "@shared/services/auth/auth.service";
   selector: "app-forgot-password-page",
   templateUrl: "./forgot-password-page.component.html",
   styleUrls: ["./forgot-password-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ForgotPasswordPageComponent implements OnDestroy {

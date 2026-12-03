@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SalarySourceType, UserSalary } from "@models/salaries/salary.model";
 import { UserSalariesService } from "@services/user-salaries.service";
@@ -25,6 +30,7 @@ import { DateDifference } from "@shared/value-objects/date-difference";
 @Component({
   templateUrl: "./salaries-chart.component.html",
   styleUrl: "./salaries-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesChartComponent implements OnInit, OnDestroy {

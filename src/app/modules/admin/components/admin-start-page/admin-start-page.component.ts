@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   AdminDashboardResponse,
   AdminDashboardService,
@@ -8,6 +13,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 @Component({
   templateUrl: "./admin-start-page.component.html",
   styleUrls: ["./admin-start-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AdminStartPageComponent implements OnInit, OnDestroy {

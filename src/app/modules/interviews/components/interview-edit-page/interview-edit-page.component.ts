@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { InterviewTemplate } from "@models/interview-models";
 import { Label } from "@models/user-label.model";
@@ -16,6 +21,7 @@ import { InterviewTemplateSelectItem } from "./interview-template-select-item";
 @Component({
   templateUrl: "./interview-edit-page.component.html",
   styleUrls: ["./interview-edit-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InterviewEditPageComponent implements OnInit, OnDestroy {

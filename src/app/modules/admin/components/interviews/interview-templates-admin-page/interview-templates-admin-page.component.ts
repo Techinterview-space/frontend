@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { InterviewTemplate } from "@models/interview-models";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
@@ -11,6 +16,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 
 @Component({
   templateUrl: "./interview-templates-admin-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InterviewTemplatesAdminPageComponent implements OnInit, OnDestroy {

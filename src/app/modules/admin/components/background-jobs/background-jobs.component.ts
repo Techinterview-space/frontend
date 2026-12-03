@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { HealthCheckService } from "@shared/health-check/health-check.service";
 import { AuthService } from "@shared/services/auth/auth.service";
@@ -10,6 +15,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
   selector: "app-background-jobs",
   templateUrl: "./background-jobs.component.html",
   styleUrls: ["./background-jobs.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class BackgroundJobsComponent implements OnInit, OnDestroy {

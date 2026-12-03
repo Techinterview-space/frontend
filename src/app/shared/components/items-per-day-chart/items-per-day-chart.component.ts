@@ -1,4 +1,9 @@
-import { Component, Input, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ItemsPerDayChartData } from "@shared/value-objects/items-per-day-chart-data";
 import { ItemsPerDayChart } from "./items-per-day-chart";
 
@@ -6,6 +11,7 @@ import { ItemsPerDayChart } from "./items-per-day-chart";
   selector: "app-items-per-day-chart",
   templateUrl: "./items-per-day-chart.component.html",
   styleUrl: "./items-per-day-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ItemsPerDayChartComponent implements AfterViewInit {

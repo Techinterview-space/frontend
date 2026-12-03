@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { CompanyReview } from "@models/companies.model";
 import { PaginatedList } from "@models/paginated-list";
@@ -13,6 +18,7 @@ import { GoogleAnalyticsService } from "ngx-google-analytics";
 @Component({
   templateUrl: "./recent-reviews-page.component.html",
   styleUrls: ["./recent-reviews-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class RecentReviewsPageComponent implements OnInit, OnDestroy {

@@ -77,7 +77,10 @@
               <td>{{ item.createdAt | date: "yyyy-MM-dd HH:mm" }}</td>
               <td>{{ item.updatedAt | date: "yyyy-MM-dd HH:mm" }}</td>
               <td>
-                {{ item.aiAnalysis?.createdAt | date: "yyyy-MM-dd HH:mm" }}
+                {{
+                  $safeNavigationMigration(item.aiAnalysis?.createdAt)
+                    | date: "yyyy-MM-dd HH:mm"
+                }}
               </td>
               <td>
                 <button

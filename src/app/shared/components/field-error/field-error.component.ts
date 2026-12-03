@@ -1,10 +1,11 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { AbstractControl, ValidationErrors } from "@angular/forms";
 
 @Component({
   selector: "app-field-error",
   templateUrl: "./field-error.component.html",
   styleUrls: ["./field-error.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class FieldErrorComponent {

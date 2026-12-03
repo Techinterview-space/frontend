@@ -1,4 +1,10 @@
-import { Component, ElementRef, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { UserRole } from "@models/enums";
 import { InterviewTemplate } from "@models/interview-models";
@@ -16,6 +22,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
   selector: "app-interview-template-page",
   templateUrl: "./interview-template-page.component.html",
   styleUrls: ["./interview-template-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InterviewTemplatePageComponent implements OnInit, OnDestroy {

@@ -1,4 +1,10 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { UserSalaryAdminDto } from "@models/salaries/salary.model";
@@ -14,6 +20,7 @@ import { SalariesTableFilter } from "../salaries-table-filter";
 @Component({
   selector: "app-salaries-admin-paginated-table",
   templateUrl: "./salaries-admin-paginated-table.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesAdminPaginatedTableComponent {

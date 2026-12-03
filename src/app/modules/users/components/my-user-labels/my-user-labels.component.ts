@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Label } from "@models/user-label.model";
 import { TitleService } from "@services/title.service";
 import { UserLabelsService } from "@services/user-labels.service";
@@ -10,6 +15,7 @@ import { UserLabelEditForm } from "./user-label-edit-form";
 
 @Component({
   templateUrl: "./my-user-labels.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class MyUserLabelsComponent implements OnInit, OnDestroy {

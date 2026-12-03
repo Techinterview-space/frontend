@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TitleService } from "@services/title.service";
 import { AlertService } from "@shared/components/alert/services/alert.service";
@@ -9,6 +14,7 @@ import { AuthService } from "@shared/services/auth/auth.service";
   selector: "app-reset-password-page",
   templateUrl: "./reset-password-page.component.html",
   styleUrls: ["./reset-password-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ResetPasswordPageComponent implements OnInit, OnDestroy {

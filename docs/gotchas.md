@@ -21,7 +21,7 @@ This app has not migrated to standalone. Generators in your IDE / Angular CLI ma
 - its owning feature module (under `src/app/modules/<area>/`), or
 - `SharedModule` (`src/app/shared/shared.module.ts`) when reused.
 
-ESLint rule `@angular-eslint/prefer-standalone` is **off** in `.eslintrc.js` to make the convention explicit.
+`eslint.config.js` enforces the selector conventions for NgModule components and directives.
 
 ## Custom `untilDestroyed(this)`
 
@@ -130,7 +130,3 @@ Setting `environment.isUnderMaintenance = true` swaps the entire route table for
 ## OAuth uses `sessionStorage.auth_return_url`
 
 `loginWithGoogle()` and `loginWithGithub()` write the current path to `sessionStorage` before redirecting. The auth-callback page reads it back to bounce the user to where they came from. If you change keys, change both ends.
-
-## The CI test job pins Node 23
-
-`.github/workflows/test.yml` uses `actions/setup-node@v2` with `node-version: 23`. The Dockerfile uses `node:24-alpine3.22`. Nothing currently breaks on this mismatch but it is worth knowing if you hit a Node-version-sensitive issue.

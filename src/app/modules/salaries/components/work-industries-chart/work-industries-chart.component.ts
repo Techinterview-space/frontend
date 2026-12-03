@@ -5,6 +5,7 @@ import {
   Output,
   OnInit,
   AfterViewInit,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { UserSalaryAdminDto } from "@models/salaries/salary.model";
 import {
@@ -39,6 +40,7 @@ class TableRow {
   selector: "app-work-industries-chart",
   templateUrl: "./work-industries-chart.component.html",
   styleUrl: "./work-industries-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class WorkIndustriesChartComponent implements OnInit, AfterViewInit {

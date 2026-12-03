@@ -1,4 +1,9 @@
-import { Component, Input, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { GradesMinMaxSalariesChartObject } from "./grades-min-max-chart-object";
 import { SalariesChart } from "../salaries-chart/salaries-chart";
 import { GradesMinMaxChartData } from "@services/user-salaries.service";
@@ -7,6 +12,7 @@ import { GradesMinMaxChartData } from "@services/user-salaries.service";
   selector: "app-grades-min-max-chart",
   templateUrl: "./grades-min-max-chart.component.html",
   styleUrl: "./grades-min-max-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GradesMinMaxChartComponent implements AfterViewInit {

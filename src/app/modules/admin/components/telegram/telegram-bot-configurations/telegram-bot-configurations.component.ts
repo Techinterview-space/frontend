@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { TelegramBotService } from "@services/telegram-bot.service";
 import {
@@ -12,6 +17,7 @@ import { BotConfigurationEditForm } from "./bot-configuration-edit-form";
 
 @Component({
   templateUrl: "./telegram-bot-configurations.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class TelegramBotConfigurationsComponent implements OnInit, OnDestroy {

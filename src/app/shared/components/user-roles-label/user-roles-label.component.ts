@@ -1,4 +1,9 @@
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { UserRole } from "@models/enums";
 
 interface UserRoleLabel {
@@ -10,6 +15,7 @@ interface UserRoleLabel {
 @Component({
   selector: "app-user-roles-label",
   templateUrl: "./user-roles-label.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UserRolesLabelComponent implements OnInit {

@@ -1,5 +1,12 @@
 import { isPlatformBrowser } from "@angular/common";
-import { Component, Inject, OnDestroy, OnInit, PLATFORM_ID } from "@angular/core";
+import {
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Vacancy, VacancyStatus, VacancyStatusEnum } from "@models/vacancy.model";
 import { MetaTagService } from "@services/meta-tags.service";
@@ -12,6 +19,7 @@ import { VacancyResolverData } from "../../resolvers/vacancy.resolver";
 @Component({
   templateUrl: "./vacancy-page.component.html",
   styleUrls: ["./vacancy-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class VacancyPageComponent implements OnInit, OnDestroy {

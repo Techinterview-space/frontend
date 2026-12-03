@@ -1,4 +1,10 @@
-import { AfterViewInit, Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute } from "@angular/router";
 import {
@@ -15,6 +21,7 @@ import { SurveyResultsChart } from "./survey-results-chart";
 @Component({
   templateUrl: "./survey-results-page.component.html",
   styleUrls: ["./survey-results-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SurveyResultsPageComponent

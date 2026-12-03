@@ -1,4 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { PaginatedList } from "@models/paginated-list";
 import { UserSalary } from "@models/salaries/salary.model";
 import { UserSalariesService } from "@services/user-salaries.service";
@@ -10,6 +16,7 @@ import { LabelEntityDto } from "@services/label-entity.model";
 @Component({
   selector: "app-salaries-paginated-table",
   templateUrl: "./salaries-paginated-table.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesPaginatedTableComponent implements OnInit, OnDestroy {

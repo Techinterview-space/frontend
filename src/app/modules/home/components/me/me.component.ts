@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { AuthorizationService } from "@services/authorization.service";
 import { ApplicationUserExtended } from "@models/extended";
 import { TitleService } from "@services/title.service";
@@ -14,6 +19,7 @@ import { LabelEntityDto } from "@services/label-entity.model";
 @Component({
   templateUrl: "./me.component.html",
   styleUrls: ["./me.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class MeComponent implements OnInit, OnDestroy {

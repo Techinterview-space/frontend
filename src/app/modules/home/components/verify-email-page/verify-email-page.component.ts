@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TitleService } from "@services/title.service";
 import { AlertService } from "@shared/components/alert/services/alert.service";
@@ -11,6 +16,7 @@ import { environment } from "@environments/environment";
   selector: "app-verify-email-page",
   templateUrl: "./verify-email-page.component.html",
   styleUrls: ["./verify-email-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class VerifyEmailPageComponent implements OnInit, OnDestroy {

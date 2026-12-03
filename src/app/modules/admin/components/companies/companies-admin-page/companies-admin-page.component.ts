@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { Company } from "@models/companies.model";
 import { defaultPageParams } from "@models/page-params";
@@ -18,6 +23,7 @@ import { OpenAiChatResult } from "@models/open-ai.model";
 @Component({
   templateUrl: "./companies-admin-page.component.html",
   styleUrls: ["./companies-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CompaniesAdminPageComponent implements OnInit, OnDestroy {

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Company, CompanyEmploymentTypeEnum } from "@models/companies.model";
 import { CompaniesService } from "@services/companies.service";
@@ -13,6 +18,7 @@ import { GoogleAnalyticsService } from "ngx-google-analytics";
 @Component({
   templateUrl: "./add-review-page.component.html",
   styleUrls: ["./add-review-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddCompanyReviewPageComponent implements OnInit, OnDestroy {

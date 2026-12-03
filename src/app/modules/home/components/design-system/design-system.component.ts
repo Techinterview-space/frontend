@@ -1,10 +1,16 @@
-import { AfterViewInit, Component, ElementRef } from "@angular/core";
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { PrismLoaderService } from "@shared/services/prism-loader.service";
 
 @Component({
   selector: "app-design-system",
   templateUrl: "./design-system.component.html",
   styleUrls: ["./design-system.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DesignSystemComponent implements AfterViewInit {

@@ -1,4 +1,9 @@
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { DeveloperGrade } from "@models/enums";
 import { SplittedByWhitespacesString } from "../../value-objects/splitted-by-whitespaces-string";
 
@@ -6,6 +11,7 @@ import { SplittedByWhitespacesString } from "../../value-objects/splitted-by-whi
   selector: "app-developer-grade-label",
   styleUrls: ["./developer-grade-label.component.scss"],
   templateUrl: "./developer-grade-label.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DeveloperGradeLabelComponent implements OnInit {

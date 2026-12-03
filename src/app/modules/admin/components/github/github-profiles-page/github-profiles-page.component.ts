@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { defaultPageParams } from "@models/page-params";
 import { PaginatedList } from "@models/paginated-list";
 import { TitleService } from "@services/title.service";
@@ -10,6 +15,7 @@ import { DialogMessage } from "@shared/components/dialogs/models/dialog-message"
 
 @Component({
   templateUrl: "./github-profiles-page.component.html",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GitHubProfilesPageComponent implements OnInit, OnDestroy {

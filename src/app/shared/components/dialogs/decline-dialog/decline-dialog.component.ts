@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { DeclineFormMsg } from "@shared/components/dialogs/models/decline-msg";
 import { DialogMessage } from "@shared/components/dialogs/models/dialog-message";
 import Assertion from "@shared/validation/assertion";
@@ -8,6 +8,7 @@ import { DeclineForm } from "../models/decline-form";
   selector: "app-decline-dialog",
   templateUrl: "./decline-dialog.component.html",
   styleUrls: ["./decline-dialog.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class DeclineDialogComponent {

@@ -1,4 +1,4 @@
-import { Component, Input } from "@angular/core";
+import { Component, Input, ChangeDetectionStrategy } from "@angular/core";
 import { SalaryChartGlobalFiltersData } from "../../shared/global-filters-form-group";
 import { LabelEntityDto } from "@services/label-entity.model";
 import { KazakhstanCityEnum } from "@models/salaries/kazakhstan-city";
@@ -8,6 +8,7 @@ import { DeveloperGrade } from "@models/enums";
   selector: "app-predefined-info-block",
   templateUrl: "./predefined-info-block.component.html",
   styleUrl: "./predefined-info-block.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PredefinedInfoBlockComponent {

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   MySurveyListItem,
   PublicSurveyStatus,
@@ -14,6 +19,7 @@ type StatusFilter = "all" | "draft" | "published" | "closed";
 @Component({
   templateUrl: "./my-surveys-page.component.html",
   styleUrls: ["./my-surveys-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class MySurveysPageComponent implements OnInit, OnDestroy {

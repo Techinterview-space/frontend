@@ -9,8 +9,9 @@ import {
   provideClientHydration,
   withEventReplay,
   withHttpTransferCacheOptions,
+  withNoIncrementalHydration,
 } from "@angular/platform-browser";
-import { environment } from "src/environments/environment";
+import { environment } from "@environments/environment";
 
 import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
@@ -52,6 +53,7 @@ import { MaintenanceComponent } from "@components/maintenance/maintenance.compon
       withHttpTransferCacheOptions({
         includePostRequests: false,
       }),
+      withNoIncrementalHydration(),
     ),
   ],
 })

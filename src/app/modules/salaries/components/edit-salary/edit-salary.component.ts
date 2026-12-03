@@ -5,6 +5,7 @@ import {
   OnDestroy,
   OnInit,
   Output,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { UserSalariesService } from "@services/user-salaries.service";
 import { EditSalaryForm } from "../add-salary/edit-salary-form";
@@ -26,6 +27,7 @@ import { FormatAsMoneyPipe } from "@shared/directives/format-as-money.pipe";
   selector: "app-edit-salary-modal",
   templateUrl: "./edit-salary.component.html",
   styleUrl: "./edit-salary.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class EditSalaryComponent implements OnInit, OnDestroy {

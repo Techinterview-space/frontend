@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Gender, GenderEnum } from "@models/enums/gender.enum";
 import { UserSalaryAdminDto } from "@models/salaries/salary.model";
 import { SalariesByGenderChart } from "@services/user-salaries.service";
@@ -15,6 +22,7 @@ interface TableRow {
   selector: "app-people-by-gender-chart",
   templateUrl: "./people-by-gender-chart.component.html",
   styleUrl: "./people-by-gender-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PeopleByGenderChartComponent implements OnInit {

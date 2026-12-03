@@ -1,9 +1,15 @@
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 
 @Component({
   selector: "app-star-rating-readonly",
   templateUrl: "./star-rating-readonly.component.html",
   styleUrls: ["./star-rating-readonly.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class StarRatingReadonlyComponent implements OnInit {

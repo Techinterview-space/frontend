@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { JsonLdService } from "@services/json-ld.service";
 import { MetaTagService } from "@services/meta-tags.service";
 import { TitleService } from "@services/title.service";
@@ -25,6 +30,7 @@ import { Gender, GenderEnum } from "@models/enums/gender.enum";
 @Component({
   templateUrl: "./salaries-overview.component.html",
   styleUrls: ["./salaries-overview.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesOverviewComponent implements OnInit, OnDestroy {

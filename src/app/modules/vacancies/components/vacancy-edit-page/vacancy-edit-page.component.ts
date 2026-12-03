@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Subject } from "rxjs";
 import {
@@ -25,6 +30,7 @@ interface CompanyOption {
 @Component({
   templateUrl: "./vacancy-edit-page.component.html",
   styleUrls: ["./vacancy-edit-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class VacancyEditPageComponent implements OnInit, OnDestroy {

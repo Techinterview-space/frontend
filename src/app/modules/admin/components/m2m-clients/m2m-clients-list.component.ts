@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { M2mClientModel } from "@models/m2m-client.model";
 import { AlertService } from "@shared/components/alert/services/alert.service";
@@ -9,6 +14,7 @@ import { M2mClientsService } from "../../services/m2m-clients.service";
   selector: "app-m2m-clients-list",
   templateUrl: "./m2m-clients-list.component.html",
   styleUrls: ["./m2m-clients-list.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class M2mClientsListComponent implements OnInit, OnDestroy {

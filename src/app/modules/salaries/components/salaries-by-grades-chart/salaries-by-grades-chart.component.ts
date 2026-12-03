@@ -2,6 +2,7 @@ import {
   Component,
   Input,
   AfterViewInit,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { SalariesChartJsObject } from "./salaries-chart-js-object";
 import { SalariesByMoneyBarChart } from "@services/user-salaries.service";
@@ -10,6 +11,7 @@ import { SalariesByMoneyBarChart } from "@services/user-salaries.service";
   selector: "app-salaries-by-grades-chart",
   templateUrl: "./salaries-by-grades-chart.component.html",
   styleUrl: "./salaries-by-grades-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesByGradesChartComponent

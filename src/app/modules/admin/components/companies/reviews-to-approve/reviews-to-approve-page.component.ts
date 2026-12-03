@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { CompanyReview } from "@models/companies.model";
 import { CompaniesService } from "@services/companies.service";
 import { TitleService } from "@services/title.service";
@@ -10,6 +15,7 @@ import { ConfirmMsg } from "@shared/components/dialogs/models/confirm-msg";
 @Component({
   templateUrl: "./reviews-to-approve-page.component.html",
   styleUrls: ["./reviews-to-approve-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ReviewsToApprovePageComponent implements OnInit, OnDestroy {

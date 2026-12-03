@@ -1,5 +1,10 @@
 import { formatNumber } from "@angular/common";
-import { Component, Input, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { DeveloperGrade, DeveloperGradeEnum } from "@models/enums";
 import { PeopleByGradesChartData } from "@services/user-salaries.service";
 import { SalariesChart } from "../salaries-chart/salaries-chart";
@@ -21,6 +26,7 @@ const MIN_LABEL_WIDTH_PERCENT = 7;
   selector: "app-people-by-grades-chart",
   templateUrl: "./people-by-grades-chart.component.html",
   styleUrl: "./people-by-grades-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PeopleByGradesChartComponent implements OnInit {

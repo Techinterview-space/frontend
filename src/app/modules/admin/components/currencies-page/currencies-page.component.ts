@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 import { CurrencyItem } from "./currency-item";
@@ -17,6 +22,7 @@ import { CurrencyType } from "@services/admin-tools.service";
 @Component({
   templateUrl: "./currencies-page.component.html",
   styleUrls: ["./currencies-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CurrenciesPageComponent implements OnInit, OnDestroy {

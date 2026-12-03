@@ -1,9 +1,16 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 
 @Component({
   selector: "app-loading-spinner",
   templateUrl: "./loading-spinner.component.html",
   styleUrls: ["./loading-spinner.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LoadingSpinnerComponent implements OnInit, OnDestroy {

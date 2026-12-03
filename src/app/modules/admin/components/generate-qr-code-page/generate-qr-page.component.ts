@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from "@angular/core";
+import { Component, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { TitleService } from "@services/title.service";
 import { AdminToolsService } from "@services/admin-tools.service";
 import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
@@ -6,6 +6,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 @Component({
   templateUrl: "./generate-qr-page.component.html",
   styleUrls: ["./generate-qr-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GenerateQrPageComponent implements OnDestroy {

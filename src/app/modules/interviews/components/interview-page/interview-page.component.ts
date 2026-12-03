@@ -1,4 +1,10 @@
-import { Component, ElementRef, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  ElementRef,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router, ActivatedRoute } from "@angular/router";
 import { Interview } from "@models/interview-models";
 import { InterviewsService } from "@services/interviews.service";
@@ -15,6 +21,7 @@ import { FileDownloadAnchor } from "@shared/value-objects/file-download-anchor";
   selector: "app-interview-page",
   templateUrl: "./interview-page.component.html",
   styleUrls: ["./interview-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class InterviewPageComponent implements OnInit, OnDestroy {

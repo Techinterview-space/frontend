@@ -2,7 +2,7 @@
 
 > **CRITICAL CONTEXT ANCHOR**
 >
-> This is the **frontend** of techinterview.space — an Angular 20 SPA with hybrid SSR served by Express. It calls a separate .NET backend over HTTPS; this repo does **not** contain backend code.
+> This is the **frontend** of techinterview.space — an Angular 22 SPA with hybrid SSR served by Express. It calls a separate .NET backend over HTTPS; this repo does **not** contain backend code.
 >
 > Before changing anything, you must know:
 >
@@ -16,7 +16,7 @@ This file is the source of truth for contributor and AI-assistant guidance. `CLA
 
 ## What this repo is
 
-Angular 20 frontend for [techinterview.space](https://techinterview.space) — a platform for IT salary surveys, company reviews, interview templates, and admin tooling. Renders some routes server-side (Express + `@angular/ssr`) for SEO and social-share previews, and the rest client-side as a normal SPA.
+Angular 22 frontend for [techinterview.space](https://techinterview.space) — a platform for IT salary surveys, company reviews, interview templates, and admin tooling. Renders some routes server-side (Express + `@angular/ssr`) for SEO and social-share previews, and the rest client-side as a normal SPA.
 
 The `web-api/` sibling directory in the parent workspace is the backend. This repo only consumes its HTTP API.
 
@@ -61,7 +61,7 @@ Husky runs `pretty-quick --staged` on commit.
 ## Conventions
 
 - **Path aliases** (`tsconfig.json`): `@app/*`, `@components/*`, `@environments/*`, `@shared/*`, `@models/*`, `@modules/*`, `@services/*`. Prefer aliases over relative `../../` chains.
-- **Selector style** (ESLint enforced via `.eslintrc.js`): components `app-kebab-case`, attribute directives `appCamelCase`. Unused identifiers prefixed with `_`.
+- **Selector style** (ESLint enforced via `eslint.config.js`): components `app-kebab-case`, attribute directives `appCamelCase`. Unused identifiers prefixed with `_`.
 - **SCSS imports** can use `@use 'warm-theme'` because `angular.json` sets `stylePreprocessorOptions.includePaths: ["src"]`.
 - **HTTP pipeline** is DI-registered in `AppModule` (`AuthInterceptor` → `SpinnerInterceptor` → `DateParserInterceptor`). Order matters; see [docs/architecture.md](docs/architecture.md).
 - **Application services** live in `src/app/services/`, are exported through `services/index.ts`, and are provided by the `applicationServices` array in `AppModule`. Add new top-level services there.
@@ -129,7 +129,7 @@ The full list lives in [docs/gotchas.md](docs/gotchas.md). The two that bite mos
 
 ## Dependencies
 
-Listed in `package.json`. Notable runtime: Angular 20, Bootstrap 5, Chart.js + boxplot plugin, ngx-markdown + Prism.js, ngx-google-analytics, ng-select, zod, Express + compression (SSR). Don't add new dependencies without explicit approval.
+Listed in `package.json`. Notable runtime: Angular 22, Bootstrap 5, Chart.js + boxplot plugin, ngx-markdown + Prism.js, ngx-google-analytics, ng-select, zod, Express + compression (SSR). Don't add new dependencies without explicit approval.
 
 ## Definition of done for an AI agent
 

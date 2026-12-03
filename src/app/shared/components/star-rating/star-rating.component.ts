@@ -1,10 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { StartRatingObject } from "./star-rating-object";
 
 @Component({
   selector: "app-star-rating",
   templateUrl: "./star-rating.component.html",
   styleUrls: ["./star-rating.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class StarRatingComponent implements OnInit {

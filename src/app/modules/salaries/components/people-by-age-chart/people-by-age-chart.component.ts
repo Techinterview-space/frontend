@@ -4,6 +4,7 @@ import {
   Input,
   Output,
   AfterViewInit,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { UserSalaryAdminDto } from "@models/salaries/salary.model";
 import { SalariesChart } from "../salaries-chart/salaries-chart";
@@ -13,6 +14,7 @@ import { PeopleByCategoryBarChartObject } from "../people-by-category-bar-chart-
   selector: "app-people-by-age-chart",
   templateUrl: "./people-by-age-chart.component.html",
   styleUrl: "./people-by-age-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PeopleByAgeChartComponent implements AfterViewInit {

@@ -1,4 +1,10 @@
-import { Component, Input, OnInit, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnInit,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import {
   PeopleDistributionChartObject,
   ProfessionsChartItem,
@@ -191,6 +197,7 @@ class ProfessionsDrillChart {
   selector: "app-people-distribution-chart",
   templateUrl: "./people-distribution-chart.component.html",
   styleUrl: "./people-distribution-chart.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PeopleDistributionChartComponent implements OnInit, AfterViewInit {

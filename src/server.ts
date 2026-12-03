@@ -22,7 +22,16 @@ import {
 const browserDistFolder = join(import.meta.dirname, "../browser");
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({
+  allowedHosts: [
+    "techinterview.space",
+    "www.techinterview.space",
+    "localhost",
+    "127.0.0.1",
+  ],
+  // The reverse proxy forwards the public origin so SSR resolves requests against HTTPS.
+  trustProxyHeaders: ["x-forwarded-host", "x-forwarded-proto"],
+});
 
 const turndown = new TurndownService({
   headingStyle: "atx",

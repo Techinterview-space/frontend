@@ -2,7 +2,7 @@ import { NgModule, SecurityContext } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { NgSelectModule } from "@ng-select/ng-select";
-import { MarkdownModule } from "ngx-markdown";
+import { MarkdownModule, SANITIZE } from "ngx-markdown";
 import { SharedModule } from "@shared/shared.module";
 import { VacanciesRoutingModule } from "./vacancies-routing.module";
 import { VacanciesPageComponent } from "./components/vacancies-page/vacancies-page.component";
@@ -24,7 +24,9 @@ import { MyVacanciesPageComponent } from "./components/my-vacancies-page/my-vaca
     FormsModule,
     ReactiveFormsModule,
     NgSelectModule,
-    MarkdownModule.forRoot({ sanitize: SecurityContext.HTML }),
+    MarkdownModule.forRoot({
+      sanitize: { provide: SANITIZE, useValue: SecurityContext.HTML },
+    }),
   ],
 })
 export class VacanciesModule {}

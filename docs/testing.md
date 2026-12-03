@@ -7,7 +7,7 @@ How tests are wired, what helpers exist, and what the CI gate enforces.
 - **Test framework:** Jasmine
 - **Runner:** Karma (`karma.conf.js`)
 - **Browser:** headless Chromium driven by Puppeteer. The custom launcher `ChromiumNoSandbox` (`base: 'ChromeHeadless'` plus `--no-sandbox`, `--disable-gpu`, etc.) is what `npm test` and CI use.
-- **Builder:** `@angular/build:karma` configured in `angular.json` under the `interviewer.architect.test` target. `tsConfig: tsconfig.spec.json`.
+- **Builder:** `@angular/build:karma` configured in `angular.json` under the `interviewer.architect.test` target. It uses `tsconfig.spec.json` and `istanbul-lib-instrument` for coverage.
 
 `karma.conf.js` sets `process.env.CHROME_BIN = require('puppeteer').executablePath()` so a Puppeteer-bundled Chromium is always used — no system Chrome required.
 
@@ -72,12 +72,12 @@ The Express sitemap redirect is unit-tested in `src/server/sitemap-redirect.util
 Triggered on pull requests targeting `main`:
 
 1. Cache `~/.npm`.
-2. `actions/setup-node@v2` with `node-version: 23`.
-3. `npm install --include=optional` (the `optionalDependencies` block in `package.json` includes Nx prebuilt binaries used elsewhere).
+2. `actions/setup-node@v2` with `node-version: 24`.
+3. `npm ci --include=optional` (the `optionalDependencies` block in `package.json` includes Nx prebuilt binaries used elsewhere).
 4. `npm run build-prod` — must succeed (catches budget violations and SSR build failures).
 5. `npm run test-headless-ci-only` — must succeed.
 
-`npm run lint` is currently commented out in CI; locally you can still run it. Lint locally before pushing if you've edited templates or selectors — the rules in `.eslintrc.js` are enforced strictly for `@angular-eslint/component-selector` and `@angular-eslint/directive-selector`.
+`npm run lint` is currently commented out in CI; locally you can still run it. Lint locally before pushing if you've edited templates or selectors — the rules in `eslint.config.js` are enforced strictly for `@angular-eslint/component-selector` and `@angular-eslint/directive-selector`.
 
 ## SSR safety in tests
 

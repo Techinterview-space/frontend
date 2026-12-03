@@ -1,4 +1,10 @@
-import { Component, Input, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { DeveloperGrade } from "@models/enums";
 import { SalariesByGrade } from "@services/user-salaries.service";
 import { SalariesChart } from "../salaries-chart";
@@ -15,6 +21,7 @@ interface Item extends SalariesByGrade {
   selector: "app-salaries-by-grade-block",
   templateUrl: "./salaries-by-grade-block.component.html",
   styleUrl: "./salaries-by-grade-block.component.scss",
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SalariesByGradeBlockComponent implements OnInit, OnDestroy {

@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { AuthorizationService } from "@services/authorization.service";
 import { TitleService } from "@services/title.service";
@@ -8,6 +13,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 @Component({
   templateUrl: "./unsubscribe-me.component.html",
   styleUrls: ["./unsubscribe-me.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class UnsibscribeMeComponent implements OnInit, OnDestroy {

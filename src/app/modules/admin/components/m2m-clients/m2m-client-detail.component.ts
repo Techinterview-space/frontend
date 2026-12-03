@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from "@angular/core";
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import {
@@ -14,6 +19,7 @@ import { M2mClientsService } from "../../services/m2m-clients.service";
   selector: "app-m2m-client-detail",
   templateUrl: "./m2m-client-detail.component.html",
   styleUrls: ["./m2m-client-detail.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class M2mClientDetailComponent implements OnInit, OnDestroy {

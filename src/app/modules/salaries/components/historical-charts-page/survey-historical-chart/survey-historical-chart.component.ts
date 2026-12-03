@@ -1,4 +1,9 @@
-import { Component, Input, AfterViewInit } from "@angular/core";
+import {
+  Component,
+  Input,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { SurveyHistoricalChartObject } from "./survey-historical-chart-object";
 import { HistoricalSurveyChartResponse } from "@services/historical-charts.models";
 
@@ -6,6 +11,7 @@ import { HistoricalSurveyChartResponse } from "@services/historical-charts.model
   selector: "app-survey-historical-chart",
   templateUrl: "./survey-historical-chart.component.html",
   styleUrls: ["./survey-historical-chart.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SurveyHistoricalChartComponent implements AfterViewInit {

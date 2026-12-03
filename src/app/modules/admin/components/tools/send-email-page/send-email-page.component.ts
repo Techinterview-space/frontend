@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from "@angular/core";
+import { Component, OnDestroy, ChangeDetectionStrategy } from "@angular/core";
 import { TitleService } from "@services/title.service";
 import {
   AdminEmailService,
@@ -10,6 +10,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 @Component({
   templateUrl: "./send-email-page.component.html",
   styleUrls: ["./send-email-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SendEmailPageComponent implements OnDestroy {

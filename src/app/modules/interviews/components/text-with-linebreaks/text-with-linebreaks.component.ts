@@ -5,6 +5,7 @@ import {
   OnChanges,
   OnInit,
   SimpleChanges,
+  ChangeDetectionStrategy,
 } from "@angular/core";
 import { PrismLoaderService } from "@shared/services/prism-loader.service";
 
@@ -12,6 +13,7 @@ import { PrismLoaderService } from "@shared/services/prism-loader.service";
   selector: "app-text-with-linebreaks",
   templateUrl: "./text-with-linebreaks.component.html",
   styleUrls: ["./text-with-linebreaks.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class TextWithLinebreaksComponent implements OnInit, OnChanges {

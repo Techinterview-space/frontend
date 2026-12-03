@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, ChangeDetectionStrategy } from "@angular/core";
 
 interface NavbarLink {
   title: string;
@@ -15,6 +15,7 @@ interface NavbarDropdown {
   selector: "app-admin-navbar",
   templateUrl: "./admin-navbar.component.html",
   styleUrls: ["./admin-navbar.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AdminNavbarComponent {

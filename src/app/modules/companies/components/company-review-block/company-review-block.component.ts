@@ -1,10 +1,18 @@
-import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  Output,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { CompanyReview } from "@models/companies.model";
 
 @Component({
   selector: "app-company-review-block",
   templateUrl: "./company-review-block.component.html",
   styleUrls: ["./company-review-block.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CompanyReviewBlockComponent implements OnInit {

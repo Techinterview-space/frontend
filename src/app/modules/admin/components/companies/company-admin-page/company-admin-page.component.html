@@ -214,7 +214,7 @@
 <app-dialog
   [show]="reviewToShow !== null"
   (closed)="onReviewModalDlgClose()"
-  [header]="'Отзыв ' + reviewToShow?.id"
+  [header]="'Отзыв ' + $safeNavigationMigration(reviewToShow?.id)"
   [additionalCss]="'modal-lg'"
 >
   <div class="" *ngIf="reviewToShow">

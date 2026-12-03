@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { Router } from "@angular/router";
 import { ActivatedRoute } from "@angular/router";
 import { ViewportScroller } from "@angular/common";
@@ -17,6 +22,7 @@ import { CompanyResolverData } from "../../resolvers/company.resolver";
 @Component({
   templateUrl: "./company-page.component.html",
   styleUrls: ["./company-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CompanyPageComponent implements OnInit, OnDestroy {

@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { PaginatedList } from "@models/paginated-list";
 import {
   VacancyListItem,
@@ -16,6 +21,7 @@ import { untilDestroyed } from "@shared/subscriptions/until-destroyed";
 @Component({
   templateUrl: "./vacancies-admin-page.component.html",
   styleUrls: ["./vacancies-admin-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class VacanciesAdminPageComponent implements OnInit, OnDestroy {

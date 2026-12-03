@@ -1,4 +1,9 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import {
+  Component,
+  OnDestroy,
+  OnInit,
+  ChangeDetectionStrategy,
+} from "@angular/core";
 import { TitleService } from "@services/title.service";
 import {
   CurrenciesCollectionService,
@@ -12,6 +17,7 @@ import { CurrenciesChartObject } from "./currencies-chart-object";
   selector: "app-currencies-chart-page",
   templateUrl: "./currencies-chart-page.component.html",
   styleUrls: ["./currencies-chart-page.component.scss"],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CurrenciesChartPageComponent implements OnInit, OnDestroy {
